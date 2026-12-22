@@ -1,0 +1,117 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import McUcbCounterexample
+
+#print axioms McUcbCounterexample.branchScale_false
+#print axioms McUcbCounterexample.branchScale_true_ge_one
+#print axioms McUcbCounterexample.cyclic_mdp_bellman_and_properness
+#print axioms McUcbCounterexample.cyclicPolicyVal_bellman
+#print axioms McUcbCounterexample.cyclicVStar_isGreatest_policyVal
+#print axioms McUcbCounterexample.cyclicTrans_nonneg
+#print axioms McUcbCounterexample.cyclicTrans_sum_one
+#print axioms McUcbCounterexample.cyclicQStar_eq_bellman
+#print axioms McUcbCounterexample.cyclicMaxExpLen_bellman
+#print axioms McUcbCounterexample.cyclic_w_revisit_and_survival
+#print axioms McUcbCounterexample.good_action_mean_rational_factor
+#print axioms McUcbCounterexample.pairing_persistence_of_no_ties_full
+#print axioms McUcbCounterexample.noPostInitTie_of_not_hasScoreTie
+#print axioms McUcbCounterexample.cyclic_mdp_mc_ucb_nonconvergence
+#print axioms McUcbCounterexample.measurable_coinIndicator
+#print axioms McUcbCounterexample.integral_fairCoin_ite
+#print axioms McUcbCounterexample.integral_coinIndicator
+#print axioms McUcbCounterexample.fairCoinSeq_slln
+#print axioms McUcbCounterexample.fairCoinSeq_ae_infinitely_often
+#print axioms McUcbCounterexample.cyclicCoinMeasure_ae_good_event
+#print axioms McUcbCounterexample.cyclic_mdp_ae_nonconvergence
+#print axioms McUcbCounterexample.fairCoinSeq_w_survival_prob
+#print axioms McUcbCounterexample.cyclic_w_expected_steps
+#print axioms McUcbCounterexample.twoActionUcbTrace_count_tendsto_atTop
+#print axioms McUcbCounterexample.cyclicRun_ae_nonconvergence
+#print axioms McUcbCounterexample.cyclicRun_ae_nonconvergence_algebraic
+#print axioms McUcbCounterexample.cyclicRun_all_pairs_diverge
+
+#print axioms McUcbCounterexample.initialPerm_act_zero
+#print axioms McUcbCounterexample.initialPerm_act_one
+#print axioms McUcbCounterexample.initialPerm_bijective
+#print axioms McUcbCounterexample.initialPerm_not
+#print axioms McUcbCounterexample.count_eq_of_paired
+#print axioms McUcbCounterexample.mean_eq_shift_add_of_paired
+#print axioms McUcbCounterexample.count_pos_of_ge_two
+#print axioms McUcbCounterexample.pairing_persists_of_no_ties
+#print axioms McUcbCounterexample.paired_zero_action_mean_const
+
+#print axioms McUcbCounterexample.no_tie_of_algebraic_ratio
+#print axioms McUcbCounterexample.no_simultaneous_branch_ties
+
+#print axioms McUcbCounterexample.count_add_count
+#print axioms McUcbCounterexample.count_eq_of_last_act
+#print axioms McUcbCounterexample.count_le_self
+#print axioms McUcbCounterexample.count_mono
+#print axioms McUcbCounterexample.count_pos_of_two_le
+#print axioms McUcbCounterexample.count_succ
+#print axioms McUcbCounterexample.count_tendsto_atTop_of_bounded
+#print axioms McUcbCounterexample.exists_last_act_lt
+#print axioms McUcbCounterexample.mean_bounds_of_ret_bounds
+#print axioms McUcbCounterexample.mean_true_eq_zero
+#print axioms McUcbCounterexample.tendsto_log_div_nat
+#print axioms McUcbCounterexample.zero_action_asymptotic_count
+
+#print axioms McUcbCounterexample.count_ge_linear_of_good
+#print axioms McUcbCounterexample.exists_good_of_departure
+#print axioms McUcbCounterexample.force_jump_of_good
+#print axioms McUcbCounterexample.goodCount_add_zeroCount
+#print axioms McUcbCounterexample.goodCount_mono
+#print axioms McUcbCounterexample.goodCount_succ
+#print axioms McUcbCounterexample.tendsto_log_cube_div_sqrt
+#print axioms McUcbCounterexample.tendsto_log_div_half_mul_log
+#print axioms McUcbCounterexample.tendsto_log_sq_div_sqrt
+#print axioms McUcbCounterexample.tendsto_sqrt_log_div_half_mul_log
+#print axioms McUcbCounterexample.two_step_y_asymp
+#print axioms McUcbCounterexample.x_mean_eq_sub_zeroCount
+#print axioms McUcbCounterexample.y_no_consec_true
+#print axioms McUcbCounterexample.zeroCount_le_y_count
+#print axioms McUcbCounterexample.two_step_persistent_branch
+#print axioms McUcbCounterexample.two_step_departure_recovery
+#print axioms McUcbCounterexample.two_step_algebraic_persistent
+#print axioms McUcbCounterexample.two_step_tie_witness
+#print axioms McUcbCounterexample.two_step_tie_both_outcomes
+#print axioms McUcbCounterexample.two_step_unit_full_average_vs_subsequence
+
+#print axioms McUcbCounterexample.policyValFin_le_vStar
+#print axioms McUcbCounterexample.policyLenFin_le_maxExpLen
+#print axioms McUcbCounterexample.cyclicVStar_optimal_histRandPolicy
+#print axioms McUcbCounterexample.policyLenFin_eq_sum_survive
+#print axioms McUcbCounterexample.policySurviveProb_w
+#print axioms McUcbCounterexample.policySurviveProb_ge_pow_half
+#print axioms McUcbCounterexample.policySurviveProb_le_pow_half_shift
+#print axioms McUcbCounterexample.policySurviveProb_tendsto_zero
+#print axioms McUcbCounterexample.policyReachWProb_ge_five
+#print axioms McUcbCounterexample.policyRevisitWProb_ge_six
+#print axioms McUcbCounterexample.policyVal_eq_vStar_of_y_false
+#print axioms McUcbCounterexample.cyclic_mdp_full_properness_and_optimality
+#print axioms McUcbCounterexample.fairCoinSeq_next_indep_prefix
+#print axioms McUcbCounterexample.cyclicRun_pathwise_nonconvergence
+#print axioms McUcbCounterexample.cyclicRun_pathwise_branch1_algebraic
+#print axioms McUcbCounterexample.cyclicRun_pathwise_algebraic
+#print axioms McUcbCounterexample.cyclicRun_pathwise_branch1_pairs_diverge
+#print axioms McUcbCounterexample.cyclicRun_pathwise_all_pairs_diverge
+#print axioms McUcbCounterexample.PolicyInv_imp_pickUcbAction
+#print axioms McUcbCounterexample.PolicyInv_step
+#print axioms McUcbCounterexample.generateStoredTraceAux_eq_generateTraceAux
+#print axioms McUcbCounterexample.storedCyclicRun_eq_cyclicRun
+#print axioms McUcbCounterexample.storedCyclicRun_all_pairs_diverge
+#print axioms McUcbCounterexample.storedCyclicRun_ae_nonconvergence
+#print axioms McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic
+#print axioms McUcbCounterexample.singleBranchRun_ae_nonconvergence
+#print axioms McUcbCounterexample.storedSingleBranchRun_eq_singleBranchRun
+#print axioms McUcbCounterexample.storedSingleBranchRun_ae_full
+#print axioms McUcbCounterexample.certainExitPolicyValFin_eq_cyclic
+#print axioms McUcbCounterexample.certainExitPolicyLenFin_le_rank
+#print axioms McUcbCounterexample.certainExit_mdp_properties
+#print axioms McUcbCounterexample.certainExitRun_ae_nonconvergence
+#print axioms McUcbCounterexample.storedCertainExitRun_ae_full

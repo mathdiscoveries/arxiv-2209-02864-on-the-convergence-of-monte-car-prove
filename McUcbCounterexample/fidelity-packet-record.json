@@ -1,0 +1,385 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "4cbf981732d6207cfaa2041228347841b83b6d3d1f3718af482840e5472bc19f",
+    "lake-manifest.json": "acfd69a5f50a08372bd8e5e64d6c6525c8026302972a9077c083605c4623cdb1",
+    "lakefile.toml": "7974f68ccb63d04132b36f1b94280f0b038f59aadf25acda04cff8d74136de2d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "19aa6397800af59c630e9d8ea64af4612bdcfc28bc95a1eef9413845c66724ae",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "McUcbCounterexample.EpisodeTable.mean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.TwoActionUcbTrace.count",
+        "details": [
+          "Nat.count"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "McUcbCounterexample.TwoActionUcbTrace.mean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk.inj",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk.injEq",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.TwoActionUcbTrace.rec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.branchScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.certainExitPolicyLen",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.certainExitPolicyVal",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.cyclicMaxExpLen",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.cyclicQStar",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.cyclicTrans",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.cyclicVStar",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.fairCoin",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.fairCoinSeq_next_indep_prefix",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.no_tie_of_algebraic_ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.policyLen",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.policyVal",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedCertainExitRun_ae_full",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedCertainExitRun_ae_full",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedSingleBranchRun_ae_full",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.storedSingleBranchRun_ae_full",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_algebraic_persistent",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_departure_recovery",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_persistent_branch",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_persistent_branch",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_tie_both_outcomes",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_tie_both_outcomes",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.ucbBonus",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.ucbBonus",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.uncappedBudget",
+        "details": [
+          "Nat.find"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "McUcbCounterexample.zero_action_asymptotic_count",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "McUcbCounterexample.zero_action_asymptotic_count",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "McUcbCounterexample.certainExit_mdp_properties": "True",
+      "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality": "True",
+      "McUcbCounterexample.fairCoinSeq_next_indep_prefix": "∃ (n : ℕ) (E : Set (Fin n → Bool)) (v : Bool), True",
+      "McUcbCounterexample.no_simultaneous_branch_ties": "∃ (b : ℝ) (_ : 0 < b), True",
+      "McUcbCounterexample.no_tie_of_algebraic_ratio": "∃ (b : ℝ) (d : ℝ) (_ : 0 < b) (_ : 0 < d) (_ : IsAlgebraic ℚ (b / d)), True",
+      "McUcbCounterexample.paired_zero_action_mean_const": "∃ (b : ℝ) (shift : ℝ) (x : McUcbCounterexample.TwoActionUcbTrace b) (y : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), x.ret t = shift + y.ret t) (_ : ∀ (t : ℕ), y.act t = true → y.ret t = 0) (_ : ∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) (a : Bool) (_ : McUcbCounterexample.initialPerm x y a = true) (t : ℕ) (_ : 0 < x.count t a), True",
+      "McUcbCounterexample.pairing_persistence_of_no_ties_full": "∃ (b : ℝ) (shift : ℝ) (μ : ℝ) (_ : 0 < b) (_ : 0 < μ) (x : McUcbCounterexample.TwoActionUcbTrace b) (y : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), x.ret t = shift + y.ret t) (_ : ∀ (t : ℕ), y.act t = true → y.ret t = 0) (_ : McUcbCounterexample.NoPostInitTie y) (_ : Filter.Tendsto (fun (n : ℕ) => y.mean n false) Filter.atTop (nhds μ)) (_ : Filter.Tendsto (fun (n : ℕ) => y.count n false) Filter.atTop Filter.atTop) (_ : Filter.Tendsto (fun (n : ℕ) => y.count n true) Filter.atTop Filter.atTop) (a : Bool) (_ : McUcbCounterexample.initialPerm x y a = true), True",
+      "McUcbCounterexample.pairing_persists_of_no_ties": "∃ (b : ℝ) (shift : ℝ) (x : McUcbCounterexample.TwoActionUcbTrace b) (y : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), x.ret t = shift + y.ret t) (_ : McUcbCounterexample.NoPostInitTie y) (t : ℕ), True",
+      "McUcbCounterexample.storedCertainExitRun_ae_full": "∃ (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (_ : ∀ (m : ℕ), M = some m → 6 ≤ m) (b : ℝ) (_ : 0 < b), True",
+      "McUcbCounterexample.storedCyclicRun_ae_nonconvergence": "∃ (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (_ : ∀ (m : ℕ), M = some m → 5 ≤ m) (b : ℝ) (_ : 0 < b), True",
+      "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic": "∃ (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (_ : ∀ (m : ℕ), M = some m → 5 ≤ m) (b : ℝ) (_ : 0 < b) (_ : IsAlgebraic ℚ b), True",
+      "McUcbCounterexample.storedCyclicRun_all_pairs_diverge": "∃ (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (_ : ∀ (m : ℕ), M = some m → 5 ≤ m) (b : ℝ) (_ : 0 < b), True",
+      "McUcbCounterexample.storedSingleBranchRun_ae_full": "∃ (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (_ : ∀ (m : ℕ), M = some m → 4 ≤ m) (b : ℝ) (_ : 0 < b) (_ : IsAlgebraic ℚ b), True",
+      "McUcbCounterexample.two_step_algebraic_persistent": "∃ (b : ℝ) (d : ℝ) (_ : 0 < b) (_ : 0 < d) (_ : IsAlgebraic ℚ (b / d)) (x : McUcbCounterexample.TwoActionUcbTrace b) (y : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), x.ret t = y.ret t) (_ : ∀ (t : ℕ), y.act t = false → y.ret t = d) (_ : ∀ (t : ℕ), y.act t = true → y.ret t = 0), True",
+      "McUcbCounterexample.two_step_departure_recovery": "∃ (b : ℝ) (d : ℝ) (_ : 0 < b) (_ : 0 < d) (x : McUcbCounterexample.TwoActionUcbTrace b) (y : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), x.ret t = y.ret t) (_ : ∀ (t : ℕ), y.act t = false → y.ret t = d) (_ : ∀ (t : ℕ), y.act t = true → y.ret t = 0) (_ : ∃ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) ≠ y.act t), True",
+      "McUcbCounterexample.two_step_persistent_branch": "∃ (b : ℝ) (d : ℝ) (_ : 0 < b) (_ : 0 < d) (x : McUcbCounterexample.TwoActionUcbTrace b) (y : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), x.ret t = y.ret t) (_ : ∀ (t : ℕ), y.act t = false → y.ret t = d) (_ : ∀ (t : ℕ), y.act t = true → y.ret t = 0) (_ : ∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) (a : Bool) (_ : McUcbCounterexample.initialPerm x y a = true), True",
+      "McUcbCounterexample.two_step_tie_both_outcomes": "True",
+      "McUcbCounterexample.two_step_unit_full_average_vs_subsequence": "∃ (x : McUcbCounterexample.TwoActionUcbTrace 1) (y : McUcbCounterexample.TwoActionUcbTrace 1) (_ : ∀ (t : ℕ), x.ret t = y.ret t) (_ : ∀ (t : ℕ), y.act t = false → y.ret t = 1) (_ : ∀ (t : ℕ), y.act t = true → y.ret t = 0), True",
+      "McUcbCounterexample.zero_action_asymptotic_count": "∃ (b : ℝ) (μ : ℝ) (_ : 0 < b) (_ : 0 < μ) (tr : McUcbCounterexample.TwoActionUcbTrace b) (_ : ∀ (t : ℕ), tr.act t = true → tr.ret t = 0) (_ : Filter.Tendsto (fun (n : ℕ) => tr.mean n false) Filter.atTop (nhds μ)) (_ : Filter.Tendsto (fun (n : ℕ) => tr.count n false) Filter.atTop Filter.atTop) (_ : Filter.Tendsto (fun (n : ℕ) => tr.count n true) Filter.atTop Filter.atTop), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "McUcbCounterexample.certainExit_mdp_properties": "eeb8cc138b117dad2e0e9458b8101fd4dcdf12e04f507b4839b13e526e64bbf1",
+      "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality": "ad2fca438a2746a27d60e82f0bf19922b18127f5ceff55fb8e0f38fd51122c12",
+      "McUcbCounterexample.fairCoinSeq_next_indep_prefix": "d3d61faae49c2cb3b5811db52451299211c967554aebce78770139cf66c92371",
+      "McUcbCounterexample.no_simultaneous_branch_ties": "76e4ef94fb2f56e9fb74303c8a91c777f1da18627e6a8b09064d8f033b7ea4e9",
+      "McUcbCounterexample.no_tie_of_algebraic_ratio": "d6bff524208ffdb741f74f59953c0b12368c3d382ec3dd81952a544d4e5c6022",
+      "McUcbCounterexample.paired_zero_action_mean_const": "dcd5cf3ce3afb727b283a3e3b3d9fd2a9dfd7cdb4431511538f7fb64804b9490",
+      "McUcbCounterexample.pairing_persistence_of_no_ties_full": "3c33ad05aa35f9836644e3aea0bfbe52129e33765c30b4bfb70f2e096bcb5550",
+      "McUcbCounterexample.pairing_persists_of_no_ties": "2816afa75d9a8016977f902955e0a336096110107ba7f1998d05a734b34074e4",
+      "McUcbCounterexample.storedCertainExitRun_ae_full": "00d7b227e7fba860ffd9c2257e5b861a746abd4951dea022c90c7a328d022f5b",
+      "McUcbCounterexample.storedCyclicRun_ae_nonconvergence": "f98a594f41873c52add97d17b76a1d2ce5ac7599060758276eb629ed5e5c43f2",
+      "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic": "6db97e6063bf2e1bf3222b7d13c5fe55ec6cdc1463a8b1b68d9929468fc35e2e",
+      "McUcbCounterexample.storedCyclicRun_all_pairs_diverge": "cccab16019e3fa652bc4f1a694d6106a75f5200670305042beedd47cd7800841",
+      "McUcbCounterexample.storedSingleBranchRun_ae_full": "82d50b0b407571caf3fb3c1a7240df8c61394acd0ffcf98dfba21d86f738d2c4",
+      "McUcbCounterexample.two_step_algebraic_persistent": "2ab84b822a2c40248302641dc774a35c61a6c7b07167db0d10793d2b3cbc95e3",
+      "McUcbCounterexample.two_step_departure_recovery": "bb8815ebda966e4923e7791ed1f7861d4ac11fecba34ea298380094ee8b3a7fd",
+      "McUcbCounterexample.two_step_persistent_branch": "a2d0488025bcc99754d19a42c8a5872cf62a69325ec6e45193cf9f5b7c170a85",
+      "McUcbCounterexample.two_step_tie_both_outcomes": "e7e3703620e23977b047ff094300491828904c1d13bfda0fc728669896705ad0",
+      "McUcbCounterexample.two_step_unit_full_average_vs_subsequence": "70f5f92f853366bdca13ed1dccdf4cff0b5a41b274a82e613d7865c7c5f60182",
+      "McUcbCounterexample.zero_action_asymptotic_count": "d2ae2383c9dfa24ec52a7b3e4fbc3a87d1b1e196cf3575d57c037e8815488543"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "McUcbCounterexample"
+}

@@ -1,0 +1,151 @@
+version: v0.4
+project:
+  name: A permanent action-value error in Monte Carlo UCB for every positive exploration multiplier
+  description: One cyclic Markov decision process exhibits a permanent action-value error in Monte Carlo UCB. For each positive common multiplier, with stored policies, history-dependent tie rules, first-visit or every-visit updates with untried priority and no cap or a cap of at least five actions, all twenty state-action pairs are sampled infinitely often almost surely. Yet an optimal action worth at least 5/2 keeps estimate 1 from its first sample. Both actions at that state are optimal. The proof couples the return lists of two states and uses two reward scales to exclude simultaneous ties. The comparator covers 19 theorems, three main results and sixteen supporting statements. Hermite–Lindemann and Gelfond–Schneider are explicit premises where used, outside the Lean proof. No transcendence assumption is needed for infinite sampling. https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - cs.LG
+  - math.PR
+  - math.OC
+  msc2020:
+  - 90C40
+  - 68T05
+  - 60J10
+sources:
+- title: A permanent action-value error in Monte Carlo UCB for every positive exploration multiplier
+  authors:
+  - Tyler B. Hughes
+  id: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove
+  type: paper
+  location: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove
+  relationship: formalizes
+  author_endorsement: participated
+  note: The companion paper presents the proof. AI systems performed the discovery, proof drafting, Lean formalization and automated checks under human direction. No human mathematician has yet refereed the proof.
+- title: On the Convergence of Monte Carlo UCB for Random-Length Episodic MDPs
+  authors:
+  - Zixuan Dong
+  - Che Wang
+  - Keith Ross
+  id: https://arxiv.org/abs/2209.02864v2
+  type: paper
+  location: https://arxiv.org/abs/2209.02864v2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Algorithms 1 and 2, Theorem 1 and the general conjecture. The action-value assertion motivates the counterexample.
+- title: Some transcendence results from a harmless irrationality theorem
+  authors:
+  - F. M. S. Lima
+  id: https://arxiv.org/abs/1310.7289v3
+  type: paper
+  location: https://arxiv.org/abs/1310.7289v3
+  relationship: background
+  author_endorsement: not-contacted
+  note: Lemmas 1 and 3 state the two transcendence results used as explicit premises in their real specializations.
+- title: On the Convergence of the Monte Carlo Exploring Starts Algorithm for Reinforcement Learning
+  authors:
+  - Che Wang
+  - Shuhan Yuan
+  - Kai Shao
+  - Keith Ross
+  id: https://arxiv.org/abs/2002.03585v2
+  type: paper
+  location: https://arxiv.org/abs/2002.03585v2
+  relationship: background
+  author_endorsement: not-contacted
+  note: Related convergence question for exploring starts.
+- title: Finite-Sample Analysis of the Monte Carlo Exploring Starts Algorithm for Reinforcement Learning
+  authors:
+  - Suei-Wen Chen
+  - Keith Ross
+  - Pierre Youssef
+  id: https://arxiv.org/abs/2410.02994v1
+  type: paper
+  location: https://arxiv.org/abs/2410.02994v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: A finite-sample analysis for a modified exploring-starts rule.
+- title: 'Exploring Starts Are Not Enough: Counterexamples and a Fix for Monte Carlo Exploring Starts'
+  authors:
+  - Octave Oliviers
+  - Glenn Vinnicombe
+  id: https://arxiv.org/abs/2606.15247v1
+  type: paper
+  location: https://arxiv.org/abs/2606.15247v1
+  relationship: background
+  author_endorsement: not-contacted
+  note: Failures under a different rule for exploration.
+related_formalizations: []
+status:
+  scope: Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only in Solution.lean and the implementation library; Challenge.lean intentionally holds Comparator sorry placeholders). The comparator covers 19 theorems, three main results and sixteen supporting statements. Hermite–Lindemann and Gelfond–Schneider are explicit premises where used, outside the Lean proof. No transcendence assumption is needed for infinite sampling.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: AI systems
+    tool_setup: AI systems with Lean 4 and Mathlib. Lean 4 kernel comparison, axiom checks and automated statement review.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Managed cloud workers
+    prompting_notes: The specification, proof construction, comparison and blind statement audit were separate tasks. The human role was to direct the workflow.
+  spend_usd: not tracked
+  notes: AI systems performed the discovery, proof drafting, Lean formalization and automated checks under human direction. No human mathematician has yet refereed the proof. The Lean 4 kernel performed mechanical checking, with Comparator and Verify.lean for type and axiom checks. Specific AI model identities and versions for proof code generation were not recorded. Internal records identify the automated statement reviewer.
+fidelity:
+  divergences: The comparator covers 19 theorems, three main results and sixteen supporting statements. Hermite–Lindemann and Gelfond–Schneider are explicit premises where used, outside the Lean proof. No transcendence assumption is needed for infinite sampling.
+review:
+  status: agent-reviewed
+  reviewers:
+  - AI systems (automated statement-fidelity assessment)
+  notes: An automated statement-fidelity assessment compared 19 formal theorem statements with their informal sources. It checked domains, quantifiers and nonvacuity. The two classical inputs are explicit premises. No human mathematician has yet refereed the proof.
+alignment:
+  namespace: McUcbCounterexample
+  theorems:
+  - name: cyclic_mdp_full_properness_and_optimality
+    informal: The 10-state non-OPFF cyclic MDP with d_1 = 1, d_2 = 2^(1/3) has optimal action values V*(w) = 0, V*(h_i) = d_i, Q*(y_i, 0) = μ_i = 3d_i/2, Q*(y_i, 1) = 0, Q*(x_i, 0) = Q*(x_i, 1) = 1 + μ_i ≥ 5/2 over all history-dependent randomized policies (with choosing 0 at both y_i optimal and all other choices arbitrary), expected episode length at most 7 from every state under every policy, exact (1/2)^j survival at w, unbounded episode length, almost-sure termination from every state under every policy, reaches w within 5 actions with probability 1, and revisits w with probability 1/2 under every policy.
+  - name: fairCoinSeq_next_indep_prefix
+    informal: Preassigning an independent sequence of fair coins to successive uses of action 0 at y_i realizes the exact fair Bernoulli(1/2) transition law for the next unused coin independent of the exposed prefix.
+  - name: zero_action_asymptotic_count
+    informal: At any two-action state visited once per round where one action always returns 0 and the other has sample mean u_n → μ > 0, with both counts diverging under UCB with constant b > 0 and arbitrary tie-breaking, the zero-action count satisfies k_n / ((b / μ)^2 * log n) → 1.
+  - name: pairing_persists_of_no_ties
+    informal: For two UCB traces with returns differing by a constant shift at every round, absence of downstream score ties after initialization preserves the initial bijection at every round.
+  - name: paired_zero_action_mean_const
+    informal: For paired traces with constant return shift, the partner of the zero action has mean equal to the shift whenever sampled.
+  - name: pairing_persistence_of_no_ties_full
+    informal: Under a constant shift, no downstream ties, divergent counts, zero bad return and positive limiting good mean, pairing persists with constant shifted mean and the logarithmic count equivalent.
+  - name: no_tie_of_algebraic_ratio
+    informal: Under Hermite–Lindemann, a positive algebraic ratio of multiplier to reward scale precludes post-initialization ties.
+  - name: no_simultaneous_branch_ties
+    informal: Under Gelfond–Schneider, ties cannot occur on both scales at one positive multiplier.
+  - name: two_step_persistent_branch
+    informal: In the deterministic two-step problem with identical returns at the two states, common multiplier b > 0, downstream rewards d > 0 and 0, (a) if the initial pairing p holds forever, then Q_n(x, p⁻¹(1)) = 0 forever and N_n(x, p⁻¹(1)) / ((b / d)^2 * log n) → 1
+  - name: two_step_departure_recovery
+    informal: In the deterministic two-step problem with identical returns at the two states, common multiplier b > 0, downstream rewards d > 0 and 0, (b) if the pairing ever breaks, then Q_n(x, a) → d for both a ∈ {0, 1} and N_n(x, a) / n → 1/2
+  - name: two_step_algebraic_persistent
+    informal: In the deterministic two-step problem with identical returns at the two states, common multiplier b > 0, downstream rewards d > 0 and 0, (c) for every positive algebraic b / d (assuming Hermite–Lindemann), in particular b = d = 1, the pairing holds forever
+  - name: two_step_tie_both_outcomes
+    informal: In the deterministic two-step problem with identical returns at the two states, common multiplier b > 0, downstream rewards d > 0 and 0, (d) for d = 1 and b = c = 1 / ((1 - 1 / √2) * √(log 3)), both outcomes occur under valid tie-breaking rules
+  - name: two_step_unit_full_average_vs_subsequence
+    informal: In the deterministic two-step problem with identical returns at the two states, common multiplier b > 0, downstream rewards d > 0 and 0, (e) in the b = d = 1 specialization, the full average over all downstream visits at y is 1 - k_n / n → 1, whereas (assuming Hermite–Lindemann) along the infinite subsequence of visits preceded by the earlier action paired with 1, every return at y is 0 (and its empirical mean at x is permanently 0).
+  - name: storedCyclicRun_all_pairs_diverge
+    informal: For each b > 0, either update rule (uncapped or cap M ≥ 5), every initialization, every nonanticipating history-dependent tie rule, stored policy retention on unvisited states, and every optional per-occurrence repeat-pair override, with probability one every nonterminal state-action pair (st, a) of the 10-state cyclic MDP is sampled infinitely often.
+  - name: storedCyclicRun_ae_nonconvergence
+    informal: For each b > 0, either update rule (uncapped or cap M ≥ 5), every initialization, every nonanticipating history-dependent tie rule, and every optional per-occurrence repeat-pair override, assuming Gelfond–Schneider, with probability one for at least one branch i ∈ {1, 2} there is an optimal action a at x_i with Q*(x_i, a) = 1 + 3d_i/2 ≥ 5/2, estimate permanently equal to 1 after every sample, and N(x_i, a) / ((b / (3d_i/2))^2 * log N(x_i)) → 1.
+  - name: storedCyclicRun_ae_nonconvergence_algebraic
+    informal: For every positive algebraic b, either update rule (uncapped or cap M ≥ 5), every initialization, every nonanticipating history-dependent tie rule, and every optional per-occurrence repeat-pair override, assuming Hermite–Lindemann, with probability one the permanent error (Q(x_i, a) = 1 vs Q*(x_i, a) = 1 + 3d_i/2 ≥ 5/2) and logarithmic count law hold in both branches i = 1, 2.
+  - name: storedSingleBranchRun_ae_full
+    informal: Starting directly at x_1 and omitting the other branch and s (uncapped or cap M ≥ 4), for every positive algebraic b and every admissible stored-policy implementation, with probability one all 10 reachable pairs at x_1, z_1, y_1, h_1, w are sampled infinitely often, all omitted states are never visited, and assuming Hermite–Lindemann there is an optimal action a at x_1 with Q*(x_1, a) = 5/2, estimate permanently equal to 1 after every sample, and N(x_1, a) / ((b / (3/2))^2 * log N(x_1)) → 1.
+  - name: certainExit_mdp_properties
+    informal: For the bounded-length OPFF variant replacing the transition at w by certain termination (uncapped or cap M ≥ 6), the transition kernel is acyclic with zero state revisits, every episode has length at most 6, optimal values V*, Q* over all history-dependent randomized policies are preserved
+  - name: storedCertainExitRun_ae_full
+    informal: With certain exit and no cap or cap at least six, every pair is sampled infinitely often almost surely. Gelfond–Schneider gives failure in one branch and Hermite–Lindemann gives both branches for algebraic multipliers.

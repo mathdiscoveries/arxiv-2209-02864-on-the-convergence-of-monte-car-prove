@@ -1,0 +1,29 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "A permanent action-value error in Monte Carlo UCB for every positive exploration multiplier",
+  "description": "One cyclic Markov decision process exhibits a permanent action-value error in Monte Carlo UCB. For each positive common multiplier, with stored policies, history-dependent tie rules, first-visit or every-visit updates with untried priority and no cap or a cap of at least five actions, all twenty state-action pairs are sampled infinitely often almost surely. Yet an optimal action worth at least 5/2 keeps estimate 1 from its first sample. Both actions at that state are optimal. The proof couples the return lists of two states and uses two reward scales to exclude simultaneous ties. The comparator covers 19 theorems, three main results and sixteen supporting statements. Hermite–Lindemann and Gelfond–Schneider are explicit premises where used, outside the Lean proof. No transcendence assumption is needed for infinite sampling. https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "Monte Carlo control",
+    "reinforcement learning",
+    "probability"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "AI systems performed the discovery, proof drafting, Lean formalization and automated checks under human direction. No human mathematician has yet refereed the proof."
+}

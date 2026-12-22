@@ -1,0 +1,23 @@
+{
+  "roles": {
+    "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality": "supporting",
+    "McUcbCounterexample.fairCoinSeq_next_indep_prefix": "supporting",
+    "McUcbCounterexample.zero_action_asymptotic_count": "supporting",
+    "McUcbCounterexample.pairing_persists_of_no_ties": "supporting",
+    "McUcbCounterexample.paired_zero_action_mean_const": "supporting",
+    "McUcbCounterexample.pairing_persistence_of_no_ties_full": "supporting",
+    "McUcbCounterexample.no_tie_of_algebraic_ratio": "supporting",
+    "McUcbCounterexample.no_simultaneous_branch_ties": "supporting",
+    "McUcbCounterexample.two_step_persistent_branch": "supporting",
+    "McUcbCounterexample.two_step_departure_recovery": "supporting",
+    "McUcbCounterexample.two_step_algebraic_persistent": "supporting",
+    "McUcbCounterexample.two_step_tie_both_outcomes": "supporting",
+    "McUcbCounterexample.two_step_unit_full_average_vs_subsequence": "supporting",
+    "McUcbCounterexample.storedCyclicRun_all_pairs_diverge": "core",
+    "McUcbCounterexample.storedCyclicRun_ae_nonconvergence": "core",
+    "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic": "core",
+    "McUcbCounterexample.certainExit_mdp_properties": "supporting",
+    "McUcbCounterexample.storedCertainExitRun_ae_full": "supporting",
+    "McUcbCounterexample.storedSingleBranchRun_ae_full": "supporting"
+  }
+}

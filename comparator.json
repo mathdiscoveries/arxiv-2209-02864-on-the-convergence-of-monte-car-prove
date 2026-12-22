@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality",
+    "McUcbCounterexample.fairCoinSeq_next_indep_prefix",
+    "McUcbCounterexample.zero_action_asymptotic_count",
+    "McUcbCounterexample.pairing_persists_of_no_ties",
+    "McUcbCounterexample.paired_zero_action_mean_const",
+    "McUcbCounterexample.pairing_persistence_of_no_ties_full",
+    "McUcbCounterexample.no_tie_of_algebraic_ratio",
+    "McUcbCounterexample.no_simultaneous_branch_ties",
+    "McUcbCounterexample.two_step_persistent_branch",
+    "McUcbCounterexample.two_step_departure_recovery",
+    "McUcbCounterexample.two_step_algebraic_persistent",
+    "McUcbCounterexample.two_step_tie_both_outcomes",
+    "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
+    "McUcbCounterexample.storedCyclicRun_all_pairs_diverge",
+    "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
+    "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
+    "McUcbCounterexample.storedSingleBranchRun_ae_full",
+    "McUcbCounterexample.certainExit_mdp_properties",
+    "McUcbCounterexample.storedCertainExitRun_ae_full"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,1270 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.CertainExitCoinSpace",
+      "type": "Type",
+      "value": "(ℕ → Bool) × (ℕ → Bool) × (ℕ → Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.CyclicCoinSpace",
+      "type": "Type",
+      "value": "(ℕ → Bool) × (ℕ → Bool) × (ℕ → Bool) × (ℕ → ℕ → Bool)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.s",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.x1",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.z1",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.y1",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.h1",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.x2",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.z2",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.y2",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.h2",
+          "type": "McUcbCounterexample.CyclicState"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.CyclicState.w",
+          "type": "McUcbCounterexample.CyclicState"
+        }
+      ],
+      "kind": "inductive",
+      "name": "McUcbCounterexample.CyclicState",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "N",
+              "type": "McUcbCounterexample.CyclicState → Bool → ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "sumRet",
+              "type": "McUcbCounterexample.CyclicState → Bool → ℝ"
+            }
+          ],
+          "name": "McUcbCounterexample.EpisodeTable.mk",
+          "type": "(McUcbCounterexample.CyclicState → Bool → ℕ) →\n  (McUcbCounterexample.CyclicState → Bool → ℝ) → McUcbCounterexample.EpisodeTable"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "N",
+          "projection": "McUcbCounterexample.EpisodeTable.N",
+          "type": "McUcbCounterexample.CyclicState → Bool → ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "sumRet",
+          "projection": "McUcbCounterexample.EpisodeTable.sumRet",
+          "type": "McUcbCounterexample.CyclicState → Bool → ℝ"
+        }
+      ],
+      "kind": "structure",
+      "name": "McUcbCounterexample.EpisodeTable",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.EpisodeTable.Ntot",
+      "type": "McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → ℕ",
+      "value": "fun (tbl : McUcbCounterexample.EpisodeTable) (st : McUcbCounterexample.CyclicState) => tbl.N st false + tbl.N st true"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.EpisodeTable.init",
+      "type": "McUcbCounterexample.EpisodeTable",
+      "value": "{ N := fun (x : McUcbCounterexample.CyclicState) (x_1 : Bool) => 0,\n  sumRet := fun (x : McUcbCounterexample.CyclicState) (x_1 : Bool) => 0 }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.EpisodeTable.mean",
+      "type": "McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool → ℝ",
+      "value": "fun (tbl : McUcbCounterexample.EpisodeTable) (st : McUcbCounterexample.CyclicState) (a : Bool) =>\n  tbl.sumRet st a / ↑(tbl.N st a)",
+      "value_typed": "fun (tbl : McUcbCounterexample.EpisodeTable) (st : McUcbCounterexample.CyclicState) (a : Bool) =>\n  tbl.sumRet st a / (↑(tbl.N st a) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.GelfondSchneider",
+      "type": "Prop",
+      "value": "∀ (A v : ℝ), 1 < A → IsAlgebraic ℚ A → IsAlgebraic ℚ v → (¬∃ (q : ℚ), ↑q = v) → ¬IsAlgebraic ℚ (A ^ v)",
+      "value_typed": "∀ (A v : ℝ), 1 < A → IsAlgebraic ℚ A → IsAlgebraic ℚ v → (¬∃ (q : ℚ), (↑q : ℝ) = v) → ¬IsAlgebraic ℚ (A ^ v)"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.HasScoreTie",
+      "type": "ℝ → ℝ → Prop",
+      "value": "fun (b d : ℝ) =>\n  ∃ (m : ℕ) (k : ℕ) (q : ℚ),\n    1 ≤ m ∧\n      1 ≤ k ∧\n        1 ≤ q ∧ q ≤ 2 ∧ d * ↑q + McUcbCounterexample.ucbBonus b (m + k) m = McUcbCounterexample.ucbBonus b (m + k) k",
+      "value_typed": "fun (b d : ℝ) =>\n  ∃ (m : ℕ) (k : ℕ) (q : ℚ),\n    1 ≤ m ∧\n      1 ≤ k ∧\n        1 ≤ q ∧\n          q ≤ 2 ∧ d * (↑q : ℝ) + McUcbCounterexample.ucbBonus b (m + k) m = McUcbCounterexample.ucbBonus b (m + k) k"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.HermiteLindemann.eq_1",
+          "statement": "McUcbCounterexample.HermiteLindemann = ∀ (u : ℝ), u ≠ 0 → IsAlgebraic ℚ u → ¬IsAlgebraic ℚ (Real.exp u)"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.HermiteLindemann",
+      "type": "Prop",
+      "value": "∀ (u : ℝ), u ≠ 0 → IsAlgebraic ℚ u → ¬IsAlgebraic ℚ (Real.exp u)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "probFalse",
+              "type": "List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "prob_nonneg",
+              "type": "∀ (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState), 0 ≤ probFalse h st"
+            },
+            {
+              "binder": "explicit",
+              "name": "prob_le_one",
+              "type": "∀ (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState), probFalse h st ≤ 1"
+            }
+          ],
+          "name": "McUcbCounterexample.HistRandPolicy.mk",
+          "type": "(probFalse : List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ) →\n  (∀ (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState), 0 ≤ probFalse h st) →\n    (∀ (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState), probFalse h st ≤ 1) →\n      McUcbCounterexample.HistRandPolicy"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "probFalse",
+          "projection": "McUcbCounterexample.HistRandPolicy.probFalse",
+          "type": "List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "prob_nonneg",
+          "projection": "McUcbCounterexample.HistRandPolicy.prob_nonneg",
+          "type": "∀ (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState), 0 ≤ probFalse h st"
+        },
+        {
+          "binder": "explicit",
+          "name": "prob_le_one",
+          "projection": "McUcbCounterexample.HistRandPolicy.prob_le_one",
+          "type": "∀ (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState), probFalse h st ≤ 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "McUcbCounterexample.HistRandPolicy",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "tbl",
+              "type": "McUcbCounterexample.EpisodeTable"
+            },
+            {
+              "binder": "explicit",
+              "name": "pol",
+              "type": "McUcbCounterexample.CyclicState → Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "hist",
+              "type": "List (List (McUcbCounterexample.CyclicState × Bool × ℝ))"
+            }
+          ],
+          "name": "McUcbCounterexample.McUcbState.mk",
+          "type": "McUcbCounterexample.EpisodeTable →\n  (McUcbCounterexample.CyclicState → Bool) →\n    List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.McUcbState"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "tbl",
+          "projection": "McUcbCounterexample.McUcbState.tbl",
+          "type": "McUcbCounterexample.EpisodeTable"
+        },
+        {
+          "binder": "explicit",
+          "name": "pol",
+          "projection": "McUcbCounterexample.McUcbState.pol",
+          "type": "McUcbCounterexample.CyclicState → Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "hist",
+          "projection": "McUcbCounterexample.McUcbState.hist",
+          "type": "List (List (McUcbCounterexample.CyclicState × Bool × ℝ))"
+        }
+      ],
+      "kind": "structure",
+      "name": "McUcbCounterexample.McUcbState",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.McUcbState.init",
+      "type": "(McUcbCounterexample.CyclicState → Bool) → McUcbCounterexample.McUcbState",
+      "value": "fun (init : McUcbCounterexample.CyclicState → Bool) =>\n  { tbl := McUcbCounterexample.EpisodeTable.init, pol := init, hist := [] }"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.NoPostInitTie",
+      "type": "{b : ℝ} → McUcbCounterexample.TwoActionUcbTrace b → Prop",
+      "value": "fun {b : ℝ} (tr : McUcbCounterexample.TwoActionUcbTrace b) =>\n  ∀ (t : ℕ),\n    2 ≤ t →\n      McUcbCounterexample.ucbScore b (tr.mean t false) t (tr.count t false) ≠\n        McUcbCounterexample.ucbScore b (tr.mean t true) t (tr.count t true)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.SingleBranchCoinSpace",
+      "type": "Type",
+      "value": "(ℕ → Bool) × (ℕ → ℕ → Bool)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "act",
+              "type": "ℕ → Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "ret",
+              "type": "ℕ → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "init_distinct",
+              "type": "act 0 ≠ act 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "ucb_rule",
+              "type": "∀ (t : ℕ),\n  2 ≤ t →\n    let count := fun (a : Bool) => {j ∈ Finset.range t | act j = a}.card;\n    let sumRet := fun (a : Bool) => ∑ j ∈ Finset.range t with act j = a, ret j;\n    let mean := fun (a : Bool) => sumRet a / ↑(count a);\n    McUcbCounterexample.ucbScore b (mean !act t) t (count !act t) ≤ McUcbCounterexample.ucbScore b (mean (act t)) t (count (act t))",
+              "type_typed": "∀ (t : ℕ),\n  2 ≤ t →\n    let count := fun (a : Bool) => {j ∈ Finset.range t | act j = a}.card;\n    let sumRet := fun (a : Bool) => ∑ j ∈ Finset.range t with act j = a, ret j;\n    let mean := fun (a : Bool) => sumRet a / (↑(count a) : ℝ);\n    McUcbCounterexample.ucbScore b (mean !act t) t (count !act t) ≤ McUcbCounterexample.ucbScore b (mean (act t)) t (count (act t))"
+            }
+          ],
+          "name": "McUcbCounterexample.TwoActionUcbTrace.mk",
+          "type": "{b : ℝ} →\n  (act : ℕ → Bool) →\n    (ret : ℕ → ℝ) →\n      act 0 ≠ act 1 →\n        (∀ (t : ℕ),\n            2 ≤ t →\n              let count := fun (a : Bool) => {j ∈ Finset.range t | act j = a}.card;\n              let sumRet := fun (a : Bool) => ∑ j ∈ Finset.range t with act j = a, ret j;\n              let mean := fun (a : Bool) => sumRet a / ↑(count a);\n              McUcbCounterexample.ucbScore b (mean !act t) t (count !act t) ≤\n                McUcbCounterexample.ucbScore b (mean (act t)) t (count (act t))) →\n          McUcbCounterexample.TwoActionUcbTrace b"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "act",
+          "projection": "McUcbCounterexample.TwoActionUcbTrace.act",
+          "type": "ℕ → Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "ret",
+          "projection": "McUcbCounterexample.TwoActionUcbTrace.ret",
+          "type": "ℕ → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "init_distinct",
+          "projection": "McUcbCounterexample.TwoActionUcbTrace.init_distinct",
+          "type": "act 0 ≠ act 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "ucb_rule",
+          "projection": "McUcbCounterexample.TwoActionUcbTrace.ucb_rule",
+          "type": "∀ (t : ℕ),\n  2 ≤ t →\n    let count := fun (a : Bool) => {j ∈ Finset.range t | act j = a}.card;\n    let sumRet := fun (a : Bool) => ∑ j ∈ Finset.range t with act j = a, ret j;\n    let mean := fun (a : Bool) => sumRet a / ↑(count a);\n    McUcbCounterexample.ucbScore b (mean !act t) t (count !act t) ≤ McUcbCounterexample.ucbScore b (mean (act t)) t (count (act t))",
+          "type_typed": "∀ (t : ℕ),\n  2 ≤ t →\n    let count := fun (a : Bool) => {j ∈ Finset.range t | act j = a}.card;\n    let sumRet := fun (a : Bool) => ∑ j ∈ Finset.range t with act j = a, ret j;\n    let mean := fun (a : Bool) => sumRet a / (↑(count a) : ℝ);\n    McUcbCounterexample.ucbScore b (mean !act t) t (count !act t) ≤ McUcbCounterexample.ucbScore b (mean (act t)) t (count (act t))"
+        }
+      ],
+      "kind": "structure",
+      "name": "McUcbCounterexample.TwoActionUcbTrace",
+      "type": "ℝ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.TwoActionUcbTrace.count",
+      "type": "{b : ℝ} → McUcbCounterexample.TwoActionUcbTrace b → ℕ → Bool → ℕ",
+      "value": "fun {b : ℝ} (tr : McUcbCounterexample.TwoActionUcbTrace b) (t : ℕ) (a : Bool) =>\n  {j ∈ Finset.range t | tr.act j = a}.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.TwoActionUcbTrace.mean",
+      "type": "{b : ℝ} → McUcbCounterexample.TwoActionUcbTrace b → ℕ → Bool → ℝ",
+      "value": "fun {b : ℝ} (tr : McUcbCounterexample.TwoActionUcbTrace b) (t : ℕ) (a : Bool) => tr.sumRet t a / ↑(tr.count t a)",
+      "value_typed": "fun {b : ℝ} (tr : McUcbCounterexample.TwoActionUcbTrace b) (t : ℕ) (a : Bool) => tr.sumRet t a / (↑(tr.count t a) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.TwoActionUcbTrace.sumRet",
+      "type": "{b : ℝ} → McUcbCounterexample.TwoActionUcbTrace b → ℕ → Bool → ℝ",
+      "value": "fun {b : ℝ} (tr : McUcbCounterexample.TwoActionUcbTrace b) (t : ℕ) (a : Bool) =>\n  ∑ j ∈ Finset.range t with tr.act j = a, tr.ret j"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.UpdateRule.firstVisit",
+          "type": "McUcbCounterexample.UpdateRule"
+        },
+        {
+          "arguments": [],
+          "name": "McUcbCounterexample.UpdateRule.everyVisit",
+          "type": "McUcbCounterexample.UpdateRule"
+        }
+      ],
+      "kind": "inductive",
+      "name": "McUcbCounterexample.UpdateRule",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.addSample",
+      "type": "McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool → ℝ → McUcbCounterexample.EpisodeTable",
+      "value": "fun (tbl : McUcbCounterexample.EpisodeTable) (st : McUcbCounterexample.CyclicState) (a : Bool) (G : ℝ) =>\n  {\n    N := fun (s : McUcbCounterexample.CyclicState) (act : Bool) =>\n      if s = st ∧ act = a then tbl.N s act + 1 else tbl.N s act,\n    sumRet := fun (s : McUcbCounterexample.CyclicState) (act : Bool) =>\n      if s = st ∧ act = a then tbl.sumRet s act + G else tbl.sumRet s act }"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.applyMcUpdates",
+      "type": "McUcbCounterexample.UpdateRule →\n  List (McUcbCounterexample.CyclicState × Bool × ℝ) →\n    McUcbCounterexample.EpisodeTable → McUcbCounterexample.EpisodeTable",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (tr : List (McUcbCounterexample.CyclicState × Bool × ℝ))\n    (tbl : McUcbCounterexample.EpisodeTable) =>\n  McUcbCounterexample.applyMcUpdatesAux rule [] tr tbl"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.applyMcUpdatesAux.eq_1",
+          "statement": "∀ (rule : McUcbCounterexample.UpdateRule) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.EpisodeTable), McUcbCounterexample.applyMcUpdatesAux rule x [] x_1 = x_1"
+        },
+        {
+          "name": "McUcbCounterexample.applyMcUpdatesAux.eq_2",
+          "statement": "∀ (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.EpisodeTable) (st : McUcbCounterexample.CyclicState) (a : Bool) (r : ℝ) (rest : List (McUcbCounterexample.CyclicState × Bool × ℝ)), McUcbCounterexample.applyMcUpdatesAux McUcbCounterexample.UpdateRule.everyVisit x ((st, a, r) :: rest) x_1 = McUcbCounterexample.applyMcUpdatesAux McUcbCounterexample.UpdateRule.everyVisit ((st, a) :: x) rest (if true = true then McUcbCounterexample.addSample x_1 st a (r + McUcbCounterexample.traceTotalReward rest) else x_1)"
+        },
+        {
+          "name": "McUcbCounterexample.applyMcUpdatesAux.eq_3",
+          "statement": "∀ (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.EpisodeTable) (st : McUcbCounterexample.CyclicState) (a : Bool) (r : ℝ) (rest : List (McUcbCounterexample.CyclicState × Bool × ℝ)), McUcbCounterexample.applyMcUpdatesAux McUcbCounterexample.UpdateRule.firstVisit x ((st, a, r) :: rest) x_1 = McUcbCounterexample.applyMcUpdatesAux McUcbCounterexample.UpdateRule.firstVisit ((st, a) :: x) rest (if (!x.contains (st, a)) = true then McUcbCounterexample.addSample x_1 st a (r + McUcbCounterexample.traceTotalReward rest) else x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.applyMcUpdatesAux",
+      "type": "McUcbCounterexample.UpdateRule →\n  List (McUcbCounterexample.CyclicState × Bool) →\n    List (McUcbCounterexample.CyclicState × Bool × ℝ) →\n      McUcbCounterexample.EpisodeTable → McUcbCounterexample.EpisodeTable",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (x : List (McUcbCounterexample.CyclicState × Bool))\n    (x_1 : List (McUcbCounterexample.CyclicState × Bool × ℝ)) (x_2 : McUcbCounterexample.EpisodeTable) =>\n  List.brecOn (motive := fun (x : List (McUcbCounterexample.CyclicState × Bool × ℝ)) =>\n    List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.EpisodeTable)\n    x_1 (McUcbCounterexample.applyMcUpdatesAux._f rule) x x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.branchScale.eq_1",
+          "statement": "McUcbCounterexample.branchScale false = 1"
+        },
+        {
+          "name": "McUcbCounterexample.branchScale.eq_2",
+          "statement": "McUcbCounterexample.branchScale true = 2 ^ (1 / 3)"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.branchScale",
+      "type": "Bool → ℝ",
+      "value": "fun (x : Bool) =>\n  match x with\n  | false => 1\n  | true => 2 ^ (1 / 3)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitCoinMeasure",
+      "type": "MeasureTheory.Measure McUcbCounterexample.CertainExitCoinSpace",
+      "value": "McUcbCounterexample.fairCoinSeq.prod (McUcbCounterexample.fairCoinSeq.prod McUcbCounterexample.fairCoinSeq)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitExpected",
+      "type": "(McUcbCounterexample.CyclicState → ℝ) → McUcbCounterexample.CyclicState → Bool → ℝ",
+      "value": "fun (f : McUcbCounterexample.CyclicState → ℝ) (st : McUcbCounterexample.CyclicState) (a : Bool) =>\n  McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.s) *\n                      f McUcbCounterexample.CyclicState.s +\n                    McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.x1) *\n                      f McUcbCounterexample.CyclicState.x1 +\n                  McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.x2) *\n                    f McUcbCounterexample.CyclicState.x2 +\n                McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.z1) *\n                  f McUcbCounterexample.CyclicState.z1 +\n              McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.z2) *\n                f McUcbCounterexample.CyclicState.z2 +\n            McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.y1) *\n              f McUcbCounterexample.CyclicState.y1 +\n          McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.y2) *\n            f McUcbCounterexample.CyclicState.y2 +\n        McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.h1) *\n          f McUcbCounterexample.CyclicState.h1 +\n      McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.h2) *\n        f McUcbCounterexample.CyclicState.h2 +\n    McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.w) *\n      f McUcbCounterexample.CyclicState.w"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitPolicyLen",
+      "type": "McUcbCounterexample.HistRandPolicy → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (st : McUcbCounterexample.CyclicState) =>\n  ⨆ (k : ℕ), McUcbCounterexample.certainExitPolicyLenFin π k [] st"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitPolicyLenFin",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (k : ℕ) =>\n  Nat.rec (motive := fun (x : ℕ) => List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ)\n    (fun (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) => 0)\n    (fun (x : ℕ) (rec : List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ)\n        (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState) =>\n      have p := π.probFalse h st;\n      1 + p * McUcbCounterexample.certainExitExpected (rec ((st, false) :: h)) st false +\n        (1 - p) * McUcbCounterexample.certainExitExpected (rec ((st, true) :: h)) st true)\n    k"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitPolicySurviveProb",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (k : ℕ) =>\n  Nat.rec (motive := fun (x : ℕ) => List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ)\n    (fun (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) => 1)\n    (fun (x : ℕ) (rec : List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ)\n        (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState) =>\n      have p := π.probFalse h st;\n      p * McUcbCounterexample.certainExitExpected (rec ((st, false) :: h)) st false +\n        (1 - p) * McUcbCounterexample.certainExitExpected (rec ((st, true) :: h)) st true)\n    k"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitPolicyVal",
+      "type": "McUcbCounterexample.HistRandPolicy → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (st : McUcbCounterexample.CyclicState) =>\n  ⨆ (k : ℕ), McUcbCounterexample.certainExitPolicyValFin π k [] st"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitPolicyValFin",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (k : ℕ) =>\n  Nat.rec (motive := fun (x : ℕ) => List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ)\n    (fun (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) => 0)\n    (fun (x : ℕ) (rec : List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ)\n        (h : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState) =>\n      have p := π.probFalse h st;\n      p *\n          (McUcbCounterexample.cyclicReward st false +\n            McUcbCounterexample.certainExitExpected (rec ((st, false) :: h)) st false) +\n        (1 - p) *\n          (McUcbCounterexample.cyclicReward st true +\n            McUcbCounterexample.certainExitExpected (rec ((st, true) :: h)) st true))\n    k"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.certainExitTrans",
+      "type": "McUcbCounterexample.CyclicState → Bool → Option McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (st : McUcbCounterexample.CyclicState) (a : Bool) (next : Option McUcbCounterexample.CyclicState) =>\n  match st with\n  | McUcbCounterexample.CyclicState.w => if next = none then 1 else 0\n  | x => McUcbCounterexample.cyclicTrans st a next"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicCoinMeasure",
+      "type": "MeasureTheory.Measure McUcbCounterexample.CyclicCoinSpace",
+      "value": "McUcbCounterexample.fairCoinSeq.prod\n  (McUcbCounterexample.fairCoinSeq.prod\n    (McUcbCounterexample.fairCoinSeq.prod\n      (MeasureTheory.Measure.infinitePi fun (x : ℕ) => McUcbCounterexample.fairCoinSeq)))"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicExpected",
+      "type": "(McUcbCounterexample.CyclicState → ℝ) → McUcbCounterexample.CyclicState → Bool → ℝ",
+      "value": "fun (f : McUcbCounterexample.CyclicState → ℝ) (st : McUcbCounterexample.CyclicState) (a : Bool) =>\n  McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.s) * f McUcbCounterexample.CyclicState.s +\n                    McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.x1) *\n                      f McUcbCounterexample.CyclicState.x1 +\n                  McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.x2) *\n                    f McUcbCounterexample.CyclicState.x2 +\n                McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.z1) *\n                  f McUcbCounterexample.CyclicState.z1 +\n              McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.z2) *\n                f McUcbCounterexample.CyclicState.z2 +\n            McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.y1) *\n              f McUcbCounterexample.CyclicState.y1 +\n          McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.y2) *\n            f McUcbCounterexample.CyclicState.y2 +\n        McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.h1) *\n          f McUcbCounterexample.CyclicState.h1 +\n      McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.h2) *\n        f McUcbCounterexample.CyclicState.h2 +\n    McUcbCounterexample.cyclicTrans st a (some McUcbCounterexample.CyclicState.w) * f McUcbCounterexample.CyclicState.w"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_1",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.w = 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_2",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.h1 = 3"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_3",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.h2 = 3"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_4",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.y1 = 7 / 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_5",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.y2 = 7 / 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_6",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.z1 = 9 / 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_7",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.z2 = 9 / 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_8",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.x1 = 11 / 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_9",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.x2 = 11 / 2"
+        },
+        {
+          "name": "McUcbCounterexample.cyclicMaxExpLen.eq_10",
+          "statement": "McUcbCounterexample.cyclicMaxExpLen McUcbCounterexample.CyclicState.s = 13 / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicMaxExpLen",
+      "type": "McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (x : McUcbCounterexample.CyclicState) =>\n  match x with\n  | McUcbCounterexample.CyclicState.w => 2\n  | McUcbCounterexample.CyclicState.h1 => 3\n  | McUcbCounterexample.CyclicState.h2 => 3\n  | McUcbCounterexample.CyclicState.y1 => 7 / 2\n  | McUcbCounterexample.CyclicState.y2 => 7 / 2\n  | McUcbCounterexample.CyclicState.z1 => 9 / 2\n  | McUcbCounterexample.CyclicState.z2 => 9 / 2\n  | McUcbCounterexample.CyclicState.x1 => 11 / 2\n  | McUcbCounterexample.CyclicState.x2 => 11 / 2\n  | McUcbCounterexample.CyclicState.s => 13 / 2"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicQStar",
+      "type": "McUcbCounterexample.CyclicState → Bool → ℝ",
+      "value": "fun (x : McUcbCounterexample.CyclicState) (x_1 : Bool) =>\n  match x, x_1 with\n  | McUcbCounterexample.CyclicState.s, x =>\n    (McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.x1 +\n        McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.x2) /\n      2\n  | McUcbCounterexample.CyclicState.x1, false => 1 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.y1\n  | McUcbCounterexample.CyclicState.x1, true => 0 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.z1\n  | McUcbCounterexample.CyclicState.z1, x => 1 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.y1\n  | McUcbCounterexample.CyclicState.y1, false =>\n    McUcbCounterexample.branchScale false +\n      (McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.h1 +\n          McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w) /\n        2\n  | McUcbCounterexample.CyclicState.y1, true => 0 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w\n  | McUcbCounterexample.CyclicState.h1, x =>\n    McUcbCounterexample.branchScale false + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w\n  | McUcbCounterexample.CyclicState.x2, false => 1 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.y2\n  | McUcbCounterexample.CyclicState.x2, true => 0 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.z2\n  | McUcbCounterexample.CyclicState.z2, x => 1 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.y2\n  | McUcbCounterexample.CyclicState.y2, false =>\n    McUcbCounterexample.branchScale true +\n      (McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.h2 +\n          McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w) /\n        2\n  | McUcbCounterexample.CyclicState.y2, true => 0 + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w\n  | McUcbCounterexample.CyclicState.h2, x =>\n    McUcbCounterexample.branchScale true + McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w\n  | McUcbCounterexample.CyclicState.w, x =>\n    0 + (McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w + 0) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicReward",
+      "type": "McUcbCounterexample.CyclicState → Bool → ℝ",
+      "value": "fun (x : McUcbCounterexample.CyclicState) (x_1 : Bool) =>\n  match x, x_1 with\n  | McUcbCounterexample.CyclicState.s, x => 0\n  | McUcbCounterexample.CyclicState.x1, false => 1\n  | McUcbCounterexample.CyclicState.x1, true => 0\n  | McUcbCounterexample.CyclicState.z1, x => 1\n  | McUcbCounterexample.CyclicState.y1, false => McUcbCounterexample.branchScale false\n  | McUcbCounterexample.CyclicState.y1, true => 0\n  | McUcbCounterexample.CyclicState.h1, x => McUcbCounterexample.branchScale false\n  | McUcbCounterexample.CyclicState.x2, false => 1\n  | McUcbCounterexample.CyclicState.x2, true => 0\n  | McUcbCounterexample.CyclicState.z2, x => 1\n  | McUcbCounterexample.CyclicState.y2, false => McUcbCounterexample.branchScale true\n  | McUcbCounterexample.CyclicState.y2, true => 0\n  | McUcbCounterexample.CyclicState.h2, x => McUcbCounterexample.branchScale true\n  | McUcbCounterexample.CyclicState.w, x => 0"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicTrans",
+      "type": "McUcbCounterexample.CyclicState → Bool → Option McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (st : McUcbCounterexample.CyclicState) (a : Bool) (next : Option McUcbCounterexample.CyclicState) =>\n  match st with\n  | McUcbCounterexample.CyclicState.s =>\n    if next = some McUcbCounterexample.CyclicState.x1 ∨ next = some McUcbCounterexample.CyclicState.x2 then 1 / 2 else 0\n  | McUcbCounterexample.CyclicState.x1 =>\n    if next = some (if a = true then McUcbCounterexample.CyclicState.z1 else McUcbCounterexample.CyclicState.y1) then 1\n    else 0\n  | McUcbCounterexample.CyclicState.x2 =>\n    if next = some (if a = true then McUcbCounterexample.CyclicState.z2 else McUcbCounterexample.CyclicState.y2) then 1\n    else 0\n  | McUcbCounterexample.CyclicState.z1 => if next = some McUcbCounterexample.CyclicState.y1 then 1 else 0\n  | McUcbCounterexample.CyclicState.z2 => if next = some McUcbCounterexample.CyclicState.y2 then 1 else 0\n  | McUcbCounterexample.CyclicState.y1 =>\n    if a = true then if next = some McUcbCounterexample.CyclicState.w then 1 else 0\n    else\n      if next = some McUcbCounterexample.CyclicState.h1 ∨ next = some McUcbCounterexample.CyclicState.w then 1 / 2\n      else 0\n  | McUcbCounterexample.CyclicState.y2 =>\n    if a = true then if next = some McUcbCounterexample.CyclicState.w then 1 else 0\n    else\n      if next = some McUcbCounterexample.CyclicState.h2 ∨ next = some McUcbCounterexample.CyclicState.w then 1 / 2\n      else 0\n  | McUcbCounterexample.CyclicState.h1 => if next = some McUcbCounterexample.CyclicState.w then 1 else 0\n  | McUcbCounterexample.CyclicState.h2 => if next = some McUcbCounterexample.CyclicState.w then 1 else 0\n  | McUcbCounterexample.CyclicState.w =>\n    if next = some McUcbCounterexample.CyclicState.w ∨ next = none then 1 / 2 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.cyclicVStar",
+      "type": "McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (x : McUcbCounterexample.CyclicState) =>\n  match x with\n  | McUcbCounterexample.CyclicState.w => 0\n  | McUcbCounterexample.CyclicState.h1 => McUcbCounterexample.branchScale false\n  | McUcbCounterexample.CyclicState.h2 => McUcbCounterexample.branchScale true\n  | McUcbCounterexample.CyclicState.y1 => 3 / 2 * McUcbCounterexample.branchScale false\n  | McUcbCounterexample.CyclicState.y2 => 3 / 2 * McUcbCounterexample.branchScale true\n  | McUcbCounterexample.CyclicState.z1 => 1 + 3 / 2 * McUcbCounterexample.branchScale false\n  | McUcbCounterexample.CyclicState.z2 => 1 + 3 / 2 * McUcbCounterexample.branchScale true\n  | McUcbCounterexample.CyclicState.x1 => 1 + 3 / 2 * McUcbCounterexample.branchScale false\n  | McUcbCounterexample.CyclicState.x2 => 1 + 3 / 2 * McUcbCounterexample.branchScale true\n  | McUcbCounterexample.CyclicState.s =>\n    (1 + 3 / 2 * McUcbCounterexample.branchScale false + (1 + 3 / 2 * McUcbCounterexample.branchScale true)) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.episodeBudget",
+      "type": "Option ℕ → (ℕ → Bool) → ℕ",
+      "value": "fun (M : Option ℕ) (wCoin : ℕ → Bool) =>\n  match M with\n  | some m => m\n  | none => McUcbCounterexample.uncappedBudget wCoin"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.fairCoin.eq_1",
+          "statement": "McUcbCounterexample.fairCoin = (1 / 2) • MeasureTheory.Measure.dirac true + (1 / 2) • MeasureTheory.Measure.dirac false"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.fairCoin",
+      "type": "MeasureTheory.Measure Bool",
+      "value": "(1 / 2) • MeasureTheory.Measure.dirac true + (1 / 2) • MeasureTheory.Measure.dirac false"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.fairCoinSeq",
+      "type": "MeasureTheory.Measure (ℕ → Bool)",
+      "value": "MeasureTheory.Measure.infinitePi fun (x : ℕ) => McUcbCounterexample.fairCoin"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.generateStoredTraceAux",
+      "type": "(McUcbCounterexample.CyclicState → Bool) →\n  Option (List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n    McUcbCounterexample.EpisodeTable →\n      Bool →\n        (ℕ → Bool) →\n          (ℕ → Bool) →\n            (ℕ → Bool) →\n              ℕ →\n                List (McUcbCounterexample.CyclicState × Bool) →\n                  McUcbCounterexample.CyclicState → ℕ → List (McUcbCounterexample.CyclicState × Bool × ℝ)",
+      "value": "fun (pol : McUcbCounterexample.CyclicState → Bool)\n    (repeatChoice : Option (List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (tbl : McUcbCounterexample.EpisodeTable) (brCoin : Bool) (goodCoin1 goodCoin2 wCoin : ℕ → Bool) (k : ℕ) =>\n  Nat.rec (motive := fun (x : ℕ) =>\n    List (McUcbCounterexample.CyclicState × Bool) →\n      McUcbCounterexample.CyclicState → ℕ → List (McUcbCounterexample.CyclicState × Bool × ℝ))\n    (fun (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) (x_2 : ℕ) => [])\n    (fun (x : ℕ)\n        (rec :\n          List (McUcbCounterexample.CyclicState × Bool) →\n            McUcbCounterexample.CyclicState → ℕ → List (McUcbCounterexample.CyclicState × Bool × ℝ))\n        (visitedPairs : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState)\n        (wStep : ℕ) =>\n      have res :=\n        McUcbCounterexample.nextStoredStep pol repeatChoice tbl brCoin goodCoin1 goodCoin2 wCoin visitedPairs st wStep;\n      Option.rec [res.1]\n        (fun (q : McUcbCounterexample.CyclicState × ℕ) => res.1 :: rec ((res.1.1, res.1.2.1) :: visitedPairs) q.1 q.2)\n        res.2)\n    k"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.initialPerm",
+      "type": "{b : ℝ} → McUcbCounterexample.TwoActionUcbTrace b → McUcbCounterexample.TwoActionUcbTrace b → Bool → Bool",
+      "value": "fun {b : ℝ} (x y : McUcbCounterexample.TwoActionUcbTrace b) (a : Bool) => if a = x.act 0 then y.act 0 else y.act 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.instDecidableEqCyclicState.eq_1",
+          "statement": "∀ (x y : McUcbCounterexample.CyclicState), McUcbCounterexample.instDecidableEqCyclicState x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "McUcbCounterexample.instDecidableEqCyclicState",
+      "type": "DecidableEq McUcbCounterexample.CyclicState",
+      "value": "fun (x y : McUcbCounterexample.CyclicState) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.isBranch1State",
+      "type": "McUcbCounterexample.CyclicState → Prop",
+      "value": "fun (x : McUcbCounterexample.CyclicState) =>\n  match x with\n  | McUcbCounterexample.CyclicState.x1 => True\n  | McUcbCounterexample.CyclicState.z1 => True\n  | McUcbCounterexample.CyclicState.y1 => True\n  | McUcbCounterexample.CyclicState.h1 => True\n  | McUcbCounterexample.CyclicState.w => True\n  | x => False"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.nextStoredStep",
+      "type": "(McUcbCounterexample.CyclicState → Bool) →\n  Option (List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n    McUcbCounterexample.EpisodeTable →\n      Bool →\n        (ℕ → Bool) →\n          (ℕ → Bool) →\n            (ℕ → Bool) →\n              List (McUcbCounterexample.CyclicState × Bool) →\n                McUcbCounterexample.CyclicState →\n                  ℕ → (McUcbCounterexample.CyclicState × Bool × ℝ) × Option (McUcbCounterexample.CyclicState × ℕ)",
+      "value": "fun (pol : McUcbCounterexample.CyclicState → Bool)\n    (repeatChoice : Option (List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (tbl : McUcbCounterexample.EpisodeTable) (brCoin : Bool) (goodCoin1 goodCoin2 wCoin : ℕ → Bool)\n    (visitedPairs : List (McUcbCounterexample.CyclicState × Bool)) (st : McUcbCounterexample.CyclicState) (wStep : ℕ) =>\n  have a0 := pol st;\n  have a :=\n    if visitedPairs.contains (st, a0) = true then\n      Option.rec a0\n        (fun (rep : List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) =>\n          rep visitedPairs st)\n        repeatChoice\n    else a0;\n  have r := McUcbCounterexample.cyclicReward st a;\n  have nxt :=\n    McUcbCounterexample.CyclicState.rec\n      (some (if brCoin = true then McUcbCounterexample.CyclicState.x2 else McUcbCounterexample.CyclicState.x1, wStep))\n      (some (if a = true then McUcbCounterexample.CyclicState.z1 else McUcbCounterexample.CyclicState.y1, wStep))\n      (some (McUcbCounterexample.CyclicState.y1, wStep))\n      (some\n        (if a = true then McUcbCounterexample.CyclicState.w\n          else\n            if goodCoin1 (tbl.N McUcbCounterexample.CyclicState.y1 false) = true then McUcbCounterexample.CyclicState.h1\n            else McUcbCounterexample.CyclicState.w,\n          wStep))\n      (some (McUcbCounterexample.CyclicState.w, wStep))\n      (some (if a = true then McUcbCounterexample.CyclicState.z2 else McUcbCounterexample.CyclicState.y2, wStep))\n      (some (McUcbCounterexample.CyclicState.y2, wStep))\n      (some\n        (if a = true then McUcbCounterexample.CyclicState.w\n          else\n            if goodCoin2 (tbl.N McUcbCounterexample.CyclicState.y2 false) = true then McUcbCounterexample.CyclicState.h2\n            else McUcbCounterexample.CyclicState.w,\n          wStep))\n      (some (McUcbCounterexample.CyclicState.w, wStep))\n      (if wCoin wStep = true then none else some (McUcbCounterexample.CyclicState.w, wStep + 1)) st;\n  ((st, a, r), nxt)"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.optHistPolicy.eq_1",
+          "statement": "McUcbCounterexample.optHistPolicy = { probFalse := fun (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) => 1, prob_nonneg := ⋯, prob_le_one := McUcbCounterexample.optHistPolicy._proof_1 }"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.optHistPolicy",
+      "type": "McUcbCounterexample.HistRandPolicy",
+      "value": "{ probFalse := fun (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) => 1,\n  prob_nonneg := ⋯, prob_le_one := McUcbCounterexample.optHistPolicy._proof_1 }"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.policyLen",
+      "type": "McUcbCounterexample.HistRandPolicy → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (st : McUcbCounterexample.CyclicState) =>\n  ⨆ (k : ℕ), McUcbCounterexample.policyLenFin π k [] st"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.policyLenFin.eq_1",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState), McUcbCounterexample.policyLenFin π 0 x x_1 = 0"
+        },
+        {
+          "name": "McUcbCounterexample.policyLenFin.eq_2",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) (k : ℕ), McUcbCounterexample.policyLenFin π k.succ x x_1 = 1 + π.probFalse x x_1 * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyLenFin π k ((x_1, false) :: x)) x_1 false + (1 - π.probFalse x x_1) * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyLenFin π k ((x_1, true) :: x)) x_1 true"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.policyLenFin",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (x : ℕ) (x_1 : List (McUcbCounterexample.CyclicState × Bool))\n    (x_2 : McUcbCounterexample.CyclicState) =>\n  Nat.brecOn (motive := fun (x : ℕ) =>\n    List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ) x\n    (McUcbCounterexample.policyLenFin._f π) x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.policyReachWProb.eq_1",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState), McUcbCounterexample.policyReachWProb π 0 x x_1 = if x_1 = McUcbCounterexample.CyclicState.w then 1 else 0"
+        },
+        {
+          "name": "McUcbCounterexample.policyReachWProb.eq_2",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) (k : ℕ),\n  McUcbCounterexample.policyReachWProb π k.succ x x_1 =\n    if x_1 = McUcbCounterexample.CyclicState.w then 1\n    else\n      have p := π.probFalse x x_1;\n      p * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyReachWProb π k ((x_1, false) :: x)) x_1 false + (1 - p) * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyReachWProb π k ((x_1, true) :: x)) x_1 true"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.policyReachWProb",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (x : ℕ) (x_1 : List (McUcbCounterexample.CyclicState × Bool))\n    (x_2 : McUcbCounterexample.CyclicState) =>\n  Nat.brecOn (motive := fun (x : ℕ) =>\n    List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ) x\n    (McUcbCounterexample.policyReachWProb._f π) x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.policyRevisitWProb.eq_1",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState), McUcbCounterexample.policyRevisitWProb π 0 x x_1 = 0"
+        },
+        {
+          "name": "McUcbCounterexample.policyRevisitWProb.eq_2",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) (k : ℕ),\n  McUcbCounterexample.policyRevisitWProb π k.succ x x_1 =\n    if x_1 = McUcbCounterexample.CyclicState.w then\n      have p := π.probFalse x McUcbCounterexample.CyclicState.w;\n      p * McUcbCounterexample.cyclicTrans McUcbCounterexample.CyclicState.w false (some McUcbCounterexample.CyclicState.w) + (1 - p) * McUcbCounterexample.cyclicTrans McUcbCounterexample.CyclicState.w true (some McUcbCounterexample.CyclicState.w)\n    else\n      have p := π.probFalse x x_1;\n      p * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyRevisitWProb π k ((x_1, false) :: x)) x_1 false + (1 - p) * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyRevisitWProb π k ((x_1, true) :: x)) x_1 true"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.policyRevisitWProb",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (x : ℕ) (x_1 : List (McUcbCounterexample.CyclicState × Bool))\n    (x_2 : McUcbCounterexample.CyclicState) =>\n  Nat.brecOn (motive := fun (x : ℕ) =>\n    List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ) x\n    (McUcbCounterexample.policyRevisitWProb._f π) x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.policySurviveProb.eq_1",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState), McUcbCounterexample.policySurviveProb π 0 x x_1 = 1"
+        },
+        {
+          "name": "McUcbCounterexample.policySurviveProb.eq_2",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) (k : ℕ), McUcbCounterexample.policySurviveProb π k.succ x x_1 = π.probFalse x x_1 * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policySurviveProb π k ((x_1, false) :: x)) x_1 false + (1 - π.probFalse x x_1) * McUcbCounterexample.cyclicExpected (McUcbCounterexample.policySurviveProb π k ((x_1, true) :: x)) x_1 true"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.policySurviveProb",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (x : ℕ) (x_1 : List (McUcbCounterexample.CyclicState × Bool))\n    (x_2 : McUcbCounterexample.CyclicState) =>\n  Nat.brecOn (motive := fun (x : ℕ) =>\n    List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ) x\n    (McUcbCounterexample.policySurviveProb._f π) x_1 x_2"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.policyVal",
+      "type": "McUcbCounterexample.HistRandPolicy → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (st : McUcbCounterexample.CyclicState) =>\n  ⨆ (k : ℕ), McUcbCounterexample.policyValFin π k [] st"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.policyValFin.eq_1",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState), McUcbCounterexample.policyValFin π 0 x x_1 = 0"
+        },
+        {
+          "name": "McUcbCounterexample.policyValFin.eq_2",
+          "statement": "∀ (π : McUcbCounterexample.HistRandPolicy) (x : List (McUcbCounterexample.CyclicState × Bool)) (x_1 : McUcbCounterexample.CyclicState) (k : ℕ), McUcbCounterexample.policyValFin π k.succ x x_1 = π.probFalse x x_1 * (McUcbCounterexample.cyclicReward x_1 false + McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyValFin π k ((x_1, false) :: x)) x_1 false) + (1 - π.probFalse x x_1) * (McUcbCounterexample.cyclicReward x_1 true + McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyValFin π k ((x_1, true) :: x)) x_1 true)"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.policyValFin",
+      "type": "McUcbCounterexample.HistRandPolicy →\n  ℕ → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ",
+      "value": "fun (π : McUcbCounterexample.HistRandPolicy) (x : ℕ) (x_1 : List (McUcbCounterexample.CyclicState × Bool))\n    (x_2 : McUcbCounterexample.CyclicState) =>\n  Nat.brecOn (motive := fun (x : ℕ) =>\n    List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → ℝ) x\n    (McUcbCounterexample.policyValFin._f π) x_1 x_2"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.preWRank",
+      "type": "McUcbCounterexample.CyclicState → ℕ",
+      "value": "fun (st : McUcbCounterexample.CyclicState) =>\n  if st = McUcbCounterexample.CyclicState.s then 5\n  else\n    if st = McUcbCounterexample.CyclicState.x1 then 4\n    else\n      if st = McUcbCounterexample.CyclicState.x2 then 4\n      else\n        if st = McUcbCounterexample.CyclicState.z1 then 3\n        else\n          if st = McUcbCounterexample.CyclicState.z2 then 3\n          else\n            if st = McUcbCounterexample.CyclicState.y1 then 2\n            else\n              if st = McUcbCounterexample.CyclicState.y2 then 2\n              else\n                if st = McUcbCounterexample.CyclicState.h1 then 1\n                else if st = McUcbCounterexample.CyclicState.h2 then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.runStoredEpisode",
+      "type": "McUcbCounterexample.UpdateRule →\n  Option ℕ →\n    ℝ →\n      (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) →\n        Option\n            (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n              McUcbCounterexample.EpisodeTable →\n                List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n          McUcbCounterexample.McUcbState → Bool → (ℕ → Bool) → (ℕ → Bool) → (ℕ → Bool) → McUcbCounterexample.McUcbState",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (b : ℝ)\n    (tieRule :\n      List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n        McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool)\n    (repeatRule :\n      Option\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable →\n            List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (stState : McUcbCounterexample.McUcbState) (brCoin : Bool) (goodCoin1 goodCoin2 wCoin : ℕ → Bool) =>\n  have repOpt :=\n    Option.map\n      (fun\n          (f :\n            List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n              McUcbCounterexample.EpisodeTable →\n                List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) =>\n        f stState.hist stState.tbl)\n      repeatRule;\n  have tr :=\n    McUcbCounterexample.generateStoredTraceAux stState.pol repOpt stState.tbl brCoin goodCoin1 goodCoin2 wCoin\n      (McUcbCounterexample.episodeBudget M wCoin) [] McUcbCounterexample.CyclicState.s 0;\n  have tbl' := McUcbCounterexample.applyMcUpdates rule tr stState.tbl;\n  have hist' := tr :: stState.hist;\n  have pol' := fun (st : McUcbCounterexample.CyclicState) =>\n    if (tr.any fun (p : McUcbCounterexample.CyclicState × Bool × ℝ) => p.1 == st) = true then\n      McUcbCounterexample.updateVisitedPolicy b tbl' (tieRule hist' tbl' st) st\n    else stState.pol st;\n  { tbl := tbl', pol := pol', hist := hist' }"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.runStoredSingleBranchEpisode",
+      "type": "McUcbCounterexample.UpdateRule →\n  Option ℕ →\n    ℝ →\n      (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) →\n        Option\n            (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n              McUcbCounterexample.EpisodeTable →\n                List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n          McUcbCounterexample.McUcbState → (ℕ → Bool) → (ℕ → Bool) → McUcbCounterexample.McUcbState",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (b : ℝ)\n    (tieRule :\n      List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n        McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool)\n    (repeatRule :\n      Option\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable →\n            List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (stState : McUcbCounterexample.McUcbState) (goodCoin1 wCoin : ℕ → Bool) =>\n  have repOpt :=\n    Option.map\n      (fun\n          (f :\n            List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n              McUcbCounterexample.EpisodeTable →\n                List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) =>\n        f stState.hist stState.tbl)\n      repeatRule;\n  have tr :=\n    McUcbCounterexample.generateStoredTraceAux stState.pol repOpt stState.tbl false goodCoin1 (fun (x : ℕ) => false)\n      wCoin (McUcbCounterexample.episodeBudget M wCoin) [] McUcbCounterexample.CyclicState.x1 0;\n  have tbl' := McUcbCounterexample.applyMcUpdates rule tr stState.tbl;\n  have hist' := tr :: stState.hist;\n  have pol' := fun (st : McUcbCounterexample.CyclicState) =>\n    if (tr.any fun (p : McUcbCounterexample.CyclicState × Bool × ℝ) => p.1 == st) = true then\n      McUcbCounterexample.updateVisitedPolicy b tbl' (tieRule hist' tbl' st) st\n    else stState.pol st;\n  { tbl := tbl', pol := pol', hist := hist' }"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.singleBranchCoinMeasure",
+      "type": "MeasureTheory.Measure McUcbCounterexample.SingleBranchCoinSpace",
+      "value": "McUcbCounterexample.fairCoinSeq.prod (MeasureTheory.Measure.infinitePi fun (x : ℕ) => McUcbCounterexample.fairCoinSeq)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.storedCertainExitRun",
+      "type": "McUcbCounterexample.UpdateRule →\n  Option ℕ →\n    ℝ →\n      (McUcbCounterexample.CyclicState → Bool) →\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n            McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) →\n          Option\n              (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n                McUcbCounterexample.EpisodeTable →\n                  List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n            McUcbCounterexample.CertainExitCoinSpace → ℕ → McUcbCounterexample.McUcbState",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (b : ℝ) (init : McUcbCounterexample.CyclicState → Bool)\n    (tieRule :\n      List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n        McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool)\n    (repeatRule :\n      Option\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable →\n            List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (ω : McUcbCounterexample.CertainExitCoinSpace) =>\n  McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule (ω.1, ω.2.1, ω.2.2, fun (x x_1 : ℕ) => true)"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.storedCyclicRun",
+      "type": "McUcbCounterexample.UpdateRule →\n  Option ℕ →\n    ℝ →\n      (McUcbCounterexample.CyclicState → Bool) →\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n            McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) →\n          Option\n              (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n                McUcbCounterexample.EpisodeTable →\n                  List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n            McUcbCounterexample.CyclicCoinSpace → ℕ → McUcbCounterexample.McUcbState",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (b : ℝ) (init : McUcbCounterexample.CyclicState → Bool)\n    (tieRule :\n      List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n        McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool)\n    (repeatRule :\n      Option\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable →\n            List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (ω : McUcbCounterexample.CyclicCoinSpace) (t : ℕ) =>\n  Nat.rec (McUcbCounterexample.McUcbState.init init)\n    (fun (k : ℕ) (S : McUcbCounterexample.McUcbState) =>\n      McUcbCounterexample.runStoredEpisode rule M b tieRule repeatRule S (ω.1 k) ω.2.1 ω.2.2.1 (ω.2.2.2 k))\n    t"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.storedSingleBranchRun",
+      "type": "McUcbCounterexample.UpdateRule →\n  Option ℕ →\n    ℝ →\n      (McUcbCounterexample.CyclicState → Bool) →\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n            McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) →\n          Option\n              (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n                McUcbCounterexample.EpisodeTable →\n                  List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool) →\n            McUcbCounterexample.SingleBranchCoinSpace → ℕ → McUcbCounterexample.McUcbState",
+      "value": "fun (rule : McUcbCounterexample.UpdateRule) (M : Option ℕ) (b : ℝ) (init : McUcbCounterexample.CyclicState → Bool)\n    (tieRule :\n      List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n        McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool)\n    (repeatRule :\n      Option\n        (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) →\n          McUcbCounterexample.EpisodeTable →\n            List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool))\n    (ω : McUcbCounterexample.SingleBranchCoinSpace) (t : ℕ) =>\n  Nat.rec (McUcbCounterexample.McUcbState.init init)\n    (fun (k : ℕ) (S : McUcbCounterexample.McUcbState) =>\n      McUcbCounterexample.runStoredSingleBranchEpisode rule M b tieRule repeatRule S ω.1 (ω.2 k))\n    t"
+    },
+    {
+      "equations": [
+        {
+          "name": "McUcbCounterexample.traceTotalReward.eq_1",
+          "statement": "McUcbCounterexample.traceTotalReward [] = 0"
+        },
+        {
+          "name": "McUcbCounterexample.traceTotalReward.eq_2",
+          "statement": "∀ (fst : McUcbCounterexample.CyclicState) (fst_1 : Bool) (r : ℝ) (rest : List (McUcbCounterexample.CyclicState × Bool × ℝ)), McUcbCounterexample.traceTotalReward ((fst, fst_1, r) :: rest) = r + McUcbCounterexample.traceTotalReward rest"
+        }
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.traceTotalReward",
+      "type": "List (McUcbCounterexample.CyclicState × Bool × ℝ) → ℝ",
+      "value": "fun (x : List (McUcbCounterexample.CyclicState × Bool × ℝ)) => List.brecOn x McUcbCounterexample.traceTotalReward._f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "McUcbCounterexample.ucbBonus",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (b : ℝ) (n k : ℕ) => b * √(Real.log ↑n / ↑k)",
+      "value_typed": "fun (b : ℝ) (n k : ℕ) => b * √(Real.log (↑n : ℝ) / (↑k : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.ucbScore",
+      "type": "ℝ → ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (b q : ℝ) (n k : ℕ) => q + McUcbCounterexample.ucbBonus b n k"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.uncappedBudget",
+      "type": "(ℕ → Bool) → ℕ",
+      "value": "fun (wCoin : ℕ → Bool) => if h : ∃ (step : ℕ), wCoin step = true then Nat.find h + 6 else 5"
+    },
+    {
+      "kind": "def",
+      "name": "McUcbCounterexample.updateVisitedPolicy",
+      "type": "ℝ → McUcbCounterexample.EpisodeTable → Bool → McUcbCounterexample.CyclicState → Bool",
+      "value": "fun (b : ℝ) (tbl : McUcbCounterexample.EpisodeTable) (tieChoice : Bool) (st : McUcbCounterexample.CyclicState) =>\n  if tbl.N st false = 0 then false\n  else\n    if tbl.N st true = 0 then true\n    else\n      have s0 := McUcbCounterexample.ucbScore b (tbl.mean st false) (tbl.Ntot st) (tbl.N st false);\n      have s1 := McUcbCounterexample.ucbScore b (tbl.mean st true) (tbl.Ntot st) (tbl.N st true);\n      if s0 < s1 then true else if s1 < s0 then false else tieChoice"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "McUcbCounterexample.EpisodeTable.mean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.TwoActionUcbTrace.count",
+      "details": [
+        "Nat.count"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "McUcbCounterexample.TwoActionUcbTrace.mean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk.inj",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk.injEq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.TwoActionUcbTrace.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.branchScale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.certainExitPolicyLen",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.certainExitPolicyVal",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.cyclicMaxExpLen",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.cyclicQStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.cyclicTrans",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.cyclicVStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.fairCoin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.fairCoinSeq_next_indep_prefix",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.no_tie_of_algebraic_ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.policyLen",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.policyVal",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedCertainExitRun_ae_full",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedCertainExitRun_ae_full",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedSingleBranchRun_ae_full",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.storedSingleBranchRun_ae_full",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_algebraic_persistent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_departure_recovery",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_persistent_branch",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_persistent_branch",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_tie_both_outcomes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_tie_both_outcomes",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.ucbBonus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.ucbBonus",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.uncappedBudget",
+      "details": [
+        "Nat.find"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "McUcbCounterexample.zero_action_asymptotic_count",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "McUcbCounterexample.zero_action_asymptotic_count",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "McUcbCounterexample.certainExit_mdp_properties",
+      "statement": "(∀ (st : McUcbCounterexample.CyclicState) (a : Bool) (next : Option McUcbCounterexample.CyclicState), 0 ≤ McUcbCounterexample.certainExitTrans st a next) ∧\n  (∀ (st : McUcbCounterexample.CyclicState) (a : Bool), McUcbCounterexample.certainExitTrans st a none + (McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.s) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.x1) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.x2) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.z1) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.z2) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.y1) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.y2) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.h1) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.h2) + McUcbCounterexample.certainExitTrans st a (some McUcbCounterexample.CyclicState.w)) = 1) ∧\n    (∀ (st : McUcbCounterexample.CyclicState) (a : Bool) (st' : McUcbCounterexample.CyclicState), 0 < McUcbCounterexample.certainExitTrans st a (some st') → McUcbCounterexample.preWRank st' < McUcbCounterexample.preWRank st) ∧\n      (∀ (a : Bool), McUcbCounterexample.certainExitTrans McUcbCounterexample.CyclicState.w a none = 1) ∧\n        (∀ (st : McUcbCounterexample.CyclicState), IsGreatest (Set.range fun (π : McUcbCounterexample.HistRandPolicy) => McUcbCounterexample.certainExitPolicyVal π st) (McUcbCounterexample.cyclicVStar st) ∧ (∀ (π : McUcbCounterexample.HistRandPolicy) (a : Bool), McUcbCounterexample.cyclicReward st a + McUcbCounterexample.certainExitExpected (McUcbCounterexample.certainExitPolicyVal π) st a ≤ McUcbCounterexample.cyclicQStar st a) ∧ (∀ (a : Bool), McUcbCounterexample.cyclicReward st a + McUcbCounterexample.certainExitExpected (McUcbCounterexample.certainExitPolicyVal McUcbCounterexample.optHistPolicy) st a = McUcbCounterexample.cyclicQStar st a) ∧ ∀ (π : McUcbCounterexample.HistRandPolicy), McUcbCounterexample.certainExitPolicyLen π st ≤ 6 ∧ ∀ (k : ℕ), McUcbCounterexample.certainExitPolicySurviveProb π (k + 6) [] st = 0) ∧\n          ∀ (pol : McUcbCounterexample.CyclicState → Bool) (repOpt : Option (List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)) (tbl : McUcbCounterexample.EpisodeTable) (brCoin : Bool) (goodCoin1 goodCoin2 : ℕ → Bool) (k : ℕ),\n            have tr := McUcbCounterexample.generateStoredTraceAux pol repOpt tbl brCoin goodCoin1 goodCoin2 (fun (x : ℕ) => true) k [] McUcbCounterexample.CyclicState.s 0;\n            (List.map Prod.fst tr).Nodup ∧ tr.length ≤ 6",
+      "statement_sha256": "eeb8cc138b117dad2e0e9458b8101fd4dcdf12e04f507b4839b13e526e64bbf1"
+    },
+    {
+      "name": "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality",
+      "statement": "(McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.w = 0 ∧ McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.h1 = McUcbCounterexample.branchScale false ∧ McUcbCounterexample.cyclicVStar McUcbCounterexample.CyclicState.h2 = McUcbCounterexample.branchScale true ∧ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.y1 false = 3 / 2 * McUcbCounterexample.branchScale false ∧ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.y1 true = 0 ∧ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.y2 false = 3 / 2 * McUcbCounterexample.branchScale true ∧ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.y2 true = 0 ∧ (∀ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a) ∧ ∀ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a) ∧ ∀ (st : McUcbCounterexample.CyclicState), McUcbCounterexample.cyclicVStar st = max (McUcbCounterexample.cyclicQStar st false) (McUcbCounterexample.cyclicQStar st true) ∧ (∀ (a : Bool), McUcbCounterexample.cyclicQStar st a = McUcbCounterexample.cyclicReward st a + McUcbCounterexample.cyclicExpected McUcbCounterexample.cyclicVStar st a) ∧ IsGreatest (Set.range fun (π : McUcbCounterexample.HistRandPolicy) => McUcbCounterexample.policyVal π st) (McUcbCounterexample.cyclicVStar st) ∧ (∀ (π : McUcbCounterexample.HistRandPolicy), (∀ (h : List (McUcbCounterexample.CyclicState × Bool)), π.probFalse h McUcbCounterexample.CyclicState.y1 = 1) → (∀ (h : List (McUcbCounterexample.CyclicState × Bool)), π.probFalse h McUcbCounterexample.CyclicState.y2 = 1) → McUcbCounterexample.policyVal π st = McUcbCounterexample.cyclicVStar st) ∧ (∀ (π : McUcbCounterexample.HistRandPolicy) (a : Bool), McUcbCounterexample.cyclicReward st a + McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyVal π) st a ≤ McUcbCounterexample.cyclicQStar st a) ∧ (∀ (a : Bool), McUcbCounterexample.cyclicReward st a + McUcbCounterexample.cyclicExpected (McUcbCounterexample.policyVal McUcbCounterexample.optHistPolicy) st a = McUcbCounterexample.cyclicQStar st a) ∧ ∀ (π : McUcbCounterexample.HistRandPolicy), McUcbCounterexample.policyLen π st ≤ McUcbCounterexample.cyclicMaxExpLen st ∧ McUcbCounterexample.policyLen π st ≤ 7 ∧ (∀ (k : ℕ), McUcbCounterexample.policyLenFin π k [] st = ∑ j ∈ Finset.range k, McUcbCounterexample.policySurviveProb π j [] st) ∧ (∀ (j : ℕ), McUcbCounterexample.policySurviveProb π j [] McUcbCounterexample.CyclicState.w = (1 / 2) ^ j) ∧ (∀ (k : ℕ), (1 / 2) ^ k ≤ McUcbCounterexample.policySurviveProb π k [] st) ∧ Filter.Tendsto (fun (k : ℕ) => McUcbCounterexample.policySurviveProb π k [] st) Filter.atTop (nhds 0) ∧ (∀ (k : ℕ), McUcbCounterexample.policyReachWProb π (k + 5) [] st = 1) ∧ ∀ (k : ℕ), McUcbCounterexample.policyRevisitWProb π (k + 6) [] st = 1 / 2",
+      "statement_sha256": "ad2fca438a2746a27d60e82f0bf19922b18127f5ceff55fb8e0f38fd51122c12"
+    },
+    {
+      "name": "McUcbCounterexample.fairCoinSeq_next_indep_prefix",
+      "statement": "∀ (n : ℕ) (E : Set (Fin n → Bool)) (v : Bool), McUcbCounterexample.fairCoinSeq ({s : ℕ → Bool | (fun (i : Fin n) => s ↑i) ∈ E} ∩ {s : ℕ → Bool | s n = v}) = McUcbCounterexample.fairCoinSeq {s : ℕ → Bool | (fun (i : Fin n) => s ↑i) ∈ E} * (1 / 2) ∧ McUcbCounterexample.fairCoinSeq {s : ℕ → Bool | s n = v} = 1 / 2",
+      "statement_sha256": "d3d61faae49c2cb3b5811db52451299211c967554aebce78770139cf66c92371",
+      "statement_typed": "∀ (n : ℕ) (E : Set (Fin n → Bool)) (v : Bool), (McUcbCounterexample.fairCoinSeq : Set (ℕ → Bool) → ENNReal) ({s : ℕ → Bool | (fun (i : Fin n) => s (↑i : ℕ)) ∈ E} ∩ {s : ℕ → Bool | s n = v}) = (McUcbCounterexample.fairCoinSeq : Set (ℕ → Bool) → ENNReal) {s : ℕ → Bool | (fun (i : Fin n) => s (↑i : ℕ)) ∈ E} * (1 / 2) ∧ (McUcbCounterexample.fairCoinSeq : Set (ℕ → Bool) → ENNReal) {s : ℕ → Bool | s n = v} = 1 / 2"
+    },
+    {
+      "name": "McUcbCounterexample.no_simultaneous_branch_ties",
+      "statement": "∀ {b : ℝ}, 0 < b → ¬(McUcbCounterexample.GelfondSchneider ∧ McUcbCounterexample.HasScoreTie b (McUcbCounterexample.branchScale false) ∧ McUcbCounterexample.HasScoreTie b (McUcbCounterexample.branchScale true))",
+      "statement_sha256": "76e4ef94fb2f56e9fb74303c8a91c777f1da18627e6a8b09064d8f033b7ea4e9"
+    },
+    {
+      "name": "McUcbCounterexample.no_tie_of_algebraic_ratio",
+      "statement": "∀ {b d : ℝ}, 0 < b → 0 < d → IsAlgebraic ℚ (b / d) → ¬(McUcbCounterexample.HermiteLindemann ∧ McUcbCounterexample.HasScoreTie b d)",
+      "statement_sha256": "d6bff524208ffdb741f74f59953c0b12368c3d382ec3dd81952a544d4e5c6022"
+    },
+    {
+      "name": "McUcbCounterexample.paired_zero_action_mean_const",
+      "statement": "∀ {b shift : ℝ} (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = shift + y.ret t) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) → ∀ (a : Bool), McUcbCounterexample.initialPerm x y a = true → ∀ (t : ℕ), 0 < x.count t a → x.mean t a = shift",
+      "statement_sha256": "dcd5cf3ce3afb727b283a3e3b3d9fd2a9dfd7cdb4431511538f7fb64804b9490"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
+      "statement": "∀ {b shift μ : ℝ}, 0 < b → 0 < μ → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = shift + y.ret t) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → McUcbCounterexample.NoPostInitTie y → Filter.Tendsto (fun (n : ℕ) => y.mean n false) Filter.atTop (nhds μ) → Filter.Tendsto (fun (n : ℕ) => y.count n false) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => y.count n true) Filter.atTop Filter.atTop → ∀ (a : Bool), McUcbCounterexample.initialPerm x y a = true → (∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) ∧ (∀ (t : ℕ), 0 < x.count t a → x.mean t a = shift) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(x.count n a) / ((b / μ) ^ 2 * Real.log ↑n)) Filter.atTop (nhds 1)",
+      "statement_sha256": "3c33ad05aa35f9836644e3aea0bfbe52129e33765c30b4bfb70f2e096bcb5550",
+      "statement_typed": "∀ {b shift μ : ℝ}, 0 < b → 0 < μ → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = shift + y.ret t) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → McUcbCounterexample.NoPostInitTie y → Filter.Tendsto (fun (n : ℕ) => y.mean n false) Filter.atTop (nhds μ) → Filter.Tendsto (fun (n : ℕ) => y.count n false) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => y.count n true) Filter.atTop Filter.atTop → ∀ (a : Bool), McUcbCounterexample.initialPerm x y a = true → (∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) ∧ (∀ (t : ℕ), 0 < x.count t a → x.mean t a = shift) ∧ Filter.Tendsto (fun (n : ℕ) => (↑(x.count n a) : ℝ) / ((b / μ) ^ 2 * Real.log (↑n : ℝ))) Filter.atTop (nhds 1)"
+    },
+    {
+      "name": "McUcbCounterexample.pairing_persists_of_no_ties",
+      "statement": "∀ {b shift : ℝ} (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = shift + y.ret t) → McUcbCounterexample.NoPostInitTie y → ∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t",
+      "statement_sha256": "2816afa75d9a8016977f902955e0a336096110107ba7f1998d05a734b34074e4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.storedCertainExitRun_ae_full",
+      "statement": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 6 ≤ m) → ∀ {b : ℝ}, 0 < b → ∀ᵐ (ω : McUcbCounterexample.CertainExitCoinSpace) ∂McUcbCounterexample.certainExitCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), (∀ (st : McUcbCounterexample.CyclicState) (a : Bool), Filter.Tendsto (fun (t : ℕ) => (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N st a) Filter.atTop Filter.atTop) ∧ (McUcbCounterexample.GelfondSchneider → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1))) Filter.atTop (nhds 1)) ∨ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2))) Filter.atTop (nhds 1)) ∧ (IsAlgebraic ℚ b → McUcbCounterexample.HermiteLindemann → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1))) Filter.atTop (nhds 1)) ∧ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2))) Filter.atTop (nhds 1))",
+      "statement_sha256": "00d7b227e7fba860ffd9c2257e5b861a746abd4951dea022c90c7a328d022f5b",
+      "statement_typed": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 6 ≤ m) → ∀ {b : ℝ}, 0 < b → ∀ᵐ (ω : McUcbCounterexample.CertainExitCoinSpace) ∂McUcbCounterexample.certainExitCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), (∀ (st : McUcbCounterexample.CyclicState) (a : Bool), Filter.Tendsto (fun (t : ℕ) => (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N st a) Filter.atTop Filter.atTop) ∧ (McUcbCounterexample.GelfondSchneider → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1) : ℝ))) Filter.atTop (nhds 1)) ∨ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2) : ℝ))) Filter.atTop (nhds 1)) ∧ (IsAlgebraic ℚ b → McUcbCounterexample.HermiteLindemann → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1) : ℝ))) Filter.atTop (nhds 1)) ∧ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCertainExitRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2) : ℝ))) Filter.atTop (nhds 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
+      "statement": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 5 ≤ m) → ∀ {b : ℝ}, 0 < b → ∀ᵐ (ω : McUcbCounterexample.CyclicCoinSpace) ∂McUcbCounterexample.cyclicCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), McUcbCounterexample.GelfondSchneider → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1))) Filter.atTop (nhds 1)) ∨ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2))) Filter.atTop (nhds 1)",
+      "statement_sha256": "f98a594f41873c52add97d17b76a1d2ce5ac7599060758276eb629ed5e5c43f2",
+      "statement_typed": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 5 ≤ m) → ∀ {b : ℝ}, 0 < b → ∀ᵐ (ω : McUcbCounterexample.CyclicCoinSpace) ∂McUcbCounterexample.cyclicCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), McUcbCounterexample.GelfondSchneider → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1) : ℝ))) Filter.atTop (nhds 1)) ∨ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2) : ℝ))) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
+      "statement": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 5 ≤ m) → ∀ {b : ℝ}, 0 < b → IsAlgebraic ℚ b → ∀ᵐ (ω : McUcbCounterexample.CyclicCoinSpace) ∂McUcbCounterexample.cyclicCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), McUcbCounterexample.HermiteLindemann → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1))) Filter.atTop (nhds 1)) ∧ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log ↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2))) Filter.atTop (nhds 1)",
+      "statement_sha256": "6db97e6063bf2e1bf3222b7d13c5fe55ec6cdc1463a8b1b68d9929468fc35e2e",
+      "statement_typed": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 5 ≤ m) → ∀ {b : ℝ}, 0 < b → IsAlgebraic ℚ b → ∀ᵐ (ω : McUcbCounterexample.CyclicCoinSpace) ∂McUcbCounterexample.cyclicCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), McUcbCounterexample.HermiteLindemann → (∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 1 + 3 / 2 * McUcbCounterexample.branchScale false ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale false)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1) : ℝ))) Filter.atTop (nhds 1)) ∧ ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a = 1 + 3 / 2 * McUcbCounterexample.branchScale true ∧ 5 / 2 ≤ McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x2 a ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a → (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x2 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x2 a) : ℝ) / ((b / (3 / 2 * McUcbCounterexample.branchScale true)) ^ 2 * Real.log (↑((McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x2) : ℝ))) Filter.atTop (nhds 1)"
+    },
+    {
+      "name": "McUcbCounterexample.storedCyclicRun_all_pairs_diverge",
+      "statement": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 5 ≤ m) → ∀ {b : ℝ}, 0 < b → ∀ᵐ (ω : McUcbCounterexample.CyclicCoinSpace) ∂McUcbCounterexample.cyclicCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)) (st : McUcbCounterexample.CyclicState) (a : Bool), Filter.Tendsto (fun (t : ℕ) => (McUcbCounterexample.storedCyclicRun rule M b init tieRule repeatRule ω t).tbl.N st a) Filter.atTop Filter.atTop",
+      "statement_sha256": "cccab16019e3fa652bc4f1a694d6106a75f5200670305042beedd47cd7800841"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.storedSingleBranchRun_ae_full",
+      "statement": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 4 ≤ m) → ∀ {b : ℝ}, 0 < b → IsAlgebraic ℚ b → ∀ᵐ (ω : McUcbCounterexample.SingleBranchCoinSpace) ∂McUcbCounterexample.singleBranchCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), (∀ (st : McUcbCounterexample.CyclicState), McUcbCounterexample.isBranch1State st → ∀ (a : Bool), Filter.Tendsto (fun (t : ℕ) => (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N st a) Filter.atTop Filter.atTop) ∧ (∀ (st : McUcbCounterexample.CyclicState), ¬McUcbCounterexample.isBranch1State st → ∀ (t : ℕ) (a : Bool), (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N st a = 0) ∧ (McUcbCounterexample.HermiteLindemann → ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 5 / 2 ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => ↑((McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) / ((b / (3 / 2)) ^ 2 * Real.log ↑((McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1))) Filter.atTop (nhds 1))",
+      "statement_sha256": "82d50b0b407571caf3fb3c1a7240df8c61394acd0ffcf98dfba21d86f738d2c4",
+      "statement_typed": "∀ (rule : McUcbCounterexample.UpdateRule) {M : Option ℕ}, (∀ (m : ℕ), M = some m → 4 ≤ m) → ∀ {b : ℝ}, 0 < b → IsAlgebraic ℚ b → ∀ᵐ (ω : McUcbCounterexample.SingleBranchCoinSpace) ∂McUcbCounterexample.singleBranchCoinMeasure, ∀ (init : McUcbCounterexample.CyclicState → Bool) (tieRule : List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → McUcbCounterexample.CyclicState → Bool) (repeatRule : Option (List (List (McUcbCounterexample.CyclicState × Bool × ℝ)) → McUcbCounterexample.EpisodeTable → List (McUcbCounterexample.CyclicState × Bool) → McUcbCounterexample.CyclicState → Bool)), (∀ (st : McUcbCounterexample.CyclicState), McUcbCounterexample.isBranch1State st → ∀ (a : Bool), Filter.Tendsto (fun (t : ℕ) => (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N st a) Filter.atTop Filter.atTop) ∧ (∀ (st : McUcbCounterexample.CyclicState), ¬McUcbCounterexample.isBranch1State st → ∀ (t : ℕ) (a : Bool), (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N st a = 0) ∧ (McUcbCounterexample.HermiteLindemann → ∃ (a : Bool), McUcbCounterexample.cyclicQStar McUcbCounterexample.CyclicState.x1 a = 5 / 2 ∧ (∀ (t : ℕ), 0 < (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a → (McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.mean McUcbCounterexample.CyclicState.x1 a = 1) ∧ Filter.Tendsto (fun (t : ℕ) => (↑((McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.N McUcbCounterexample.CyclicState.x1 a) : ℝ) / ((b / (3 / 2)) ^ 2 * Real.log (↑((McUcbCounterexample.storedSingleBranchRun rule M b init tieRule repeatRule ω t).tbl.Ntot McUcbCounterexample.CyclicState.x1) : ℝ))) Filter.atTop (nhds 1))"
+    },
+    {
+      "name": "McUcbCounterexample.two_step_algebraic_persistent",
+      "statement": "∀ {b d : ℝ}, 0 < b → 0 < d → IsAlgebraic ℚ (b / d) → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = d) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → ¬(McUcbCounterexample.HermiteLindemann ∧ ∃ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) ≠ y.act t)",
+      "statement_sha256": "2ab84b822a2c40248302641dc774a35c61a6c7b07167db0d10793d2b3cbc95e3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.two_step_departure_recovery",
+      "statement": "∀ {b d : ℝ}, 0 < b → 0 < d → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = d) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∃ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) ≠ y.act t) → (∀ (a : Bool), Filter.Tendsto (fun (n : ℕ) => x.mean n a) Filter.atTop (nhds d) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(x.count n a) / ↑n) Filter.atTop (nhds (1 / 2))) ∧ ∀ (t : ℕ), 2 ≤ t → y.mean t false = d ∧ y.mean t true = 0",
+      "statement_sha256": "bb8815ebda966e4923e7791ed1f7861d4ac11fecba34ea298380094ee8b3a7fd",
+      "statement_typed": "∀ {b d : ℝ}, 0 < b → 0 < d → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = d) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∃ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) ≠ y.act t) → (∀ (a : Bool), Filter.Tendsto (fun (n : ℕ) => x.mean n a) Filter.atTop (nhds d) ∧ Filter.Tendsto (fun (n : ℕ) => (↑(x.count n a) : ℝ) / (↑n : ℝ)) Filter.atTop (nhds (1 / 2))) ∧ ∀ (t : ℕ), 2 ≤ t → y.mean t false = d ∧ y.mean t true = 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.two_step_persistent_branch",
+      "statement": "∀ {b d : ℝ}, 0 < b → 0 < d → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = d) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) → ∀ (a : Bool), McUcbCounterexample.initialPerm x y a = true → (∀ (t : ℕ), 0 < x.count t a → x.mean t a = 0) ∧ Filter.Tendsto (fun (n : ℕ) => ↑(x.count n a) / ((b / d) ^ 2 * Real.log ↑n)) Filter.atTop (nhds 1)",
+      "statement_sha256": "a2d0488025bcc99754d19a42c8a5872cf62a69325ec6e45193cf9f5b7c170a85",
+      "statement_typed": "∀ {b d : ℝ}, 0 < b → 0 < d → ∀ (x y : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = d) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∀ (t : ℕ), McUcbCounterexample.initialPerm x y (x.act t) = y.act t) → ∀ (a : Bool), McUcbCounterexample.initialPerm x y a = true → (∀ (t : ℕ), 0 < x.count t a → x.mean t a = 0) ∧ Filter.Tendsto (fun (n : ℕ) => (↑(x.count n a) : ℝ) / ((b / d) ^ 2 * Real.log (↑n : ℝ))) Filter.atTop (nhds 1)"
+    },
+    {
+      "name": "McUcbCounterexample.two_step_tie_both_outcomes",
+      "statement": "have c := 1 / ((1 - 1 / √2) * √(Real.log 3));\n(∃ (x₁ : McUcbCounterexample.TwoActionUcbTrace c) (y₁ : McUcbCounterexample.TwoActionUcbTrace c), (∀ (t : ℕ), x₁.ret t = y₁.ret t) ∧ (∀ (t : ℕ), y₁.act t = false → y₁.ret t = 1) ∧ (∀ (t : ℕ), y₁.act t = true → y₁.ret t = 0) ∧ ∀ (t : ℕ), McUcbCounterexample.initialPerm x₁ y₁ (x₁.act t) = y₁.act t) ∧ ∃ (x₂ : McUcbCounterexample.TwoActionUcbTrace c) (y₂ : McUcbCounterexample.TwoActionUcbTrace c), (∀ (t : ℕ), x₂.ret t = y₂.ret t) ∧ (∀ (t : ℕ), y₂.act t = false → y₂.ret t = 1) ∧ (∀ (t : ℕ), y₂.act t = true → y₂.ret t = 0) ∧ ∃ (t : ℕ), McUcbCounterexample.initialPerm x₂ y₂ (x₂.act t) ≠ y₂.act t",
+      "statement_sha256": "e7e3703620e23977b047ff094300491828904c1d13bfda0fc728669896705ad0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
+      "statement": "∀ (x y : McUcbCounterexample.TwoActionUcbTrace 1), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = 1) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∀ (n : ℕ), 0 < n → (∑ j ∈ Finset.range n, y.ret j) / ↑n = 1 - ↑(y.count n true) / ↑n) ∧ Filter.Tendsto (fun (n : ℕ) => (∑ j ∈ Finset.range n, y.ret j) / ↑n) Filter.atTop (nhds 1) ∧ (McUcbCounterexample.HermiteLindemann → ∃ (a : Bool), McUcbCounterexample.initialPerm x y a = true ∧ Filter.Tendsto (fun (n : ℕ) => x.count n a) Filter.atTop Filter.atTop ∧ (∀ (N : ℕ), ∃ t ≥ N, x.act t = a ∧ y.ret t = 0) ∧ (∀ (t : ℕ), x.act t = a → y.ret t = 0) ∧ ∀ (t : ℕ), 0 < x.count t a → x.mean t a = 0)",
+      "statement_sha256": "70f5f92f853366bdca13ed1dccdf4cff0b5a41b274a82e613d7865c7c5f60182",
+      "statement_typed": "∀ (x y : McUcbCounterexample.TwoActionUcbTrace 1), (∀ (t : ℕ), x.ret t = y.ret t) → (∀ (t : ℕ), y.act t = false → y.ret t = 1) → (∀ (t : ℕ), y.act t = true → y.ret t = 0) → (∀ (n : ℕ), 0 < n → (∑ j ∈ Finset.range n, y.ret j) / (↑n : ℝ) = 1 - (↑(y.count n true) : ℝ) / (↑n : ℝ)) ∧ Filter.Tendsto (fun (n : ℕ) => (∑ j ∈ Finset.range n, y.ret j) / (↑n : ℝ)) Filter.atTop (nhds 1) ∧ (McUcbCounterexample.HermiteLindemann → ∃ (a : Bool), McUcbCounterexample.initialPerm x y a = true ∧ Filter.Tendsto (fun (n : ℕ) => x.count n a) Filter.atTop Filter.atTop ∧ (∀ (N : ℕ), ∃ t ≥ N, x.act t = a ∧ y.ret t = 0) ∧ (∀ (t : ℕ), x.act t = a → y.ret t = 0) ∧ ∀ (t : ℕ), 0 < x.count t a → x.mean t a = 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "McUcbCounterexample.zero_action_asymptotic_count",
+      "statement": "∀ {b μ : ℝ}, 0 < b → 0 < μ → ∀ (tr : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), tr.act t = true → tr.ret t = 0) → Filter.Tendsto (fun (n : ℕ) => tr.mean n false) Filter.atTop (nhds μ) → Filter.Tendsto (fun (n : ℕ) => tr.count n false) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => tr.count n true) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => ↑(tr.count n true) / ((b / μ) ^ 2 * Real.log ↑n)) Filter.atTop (nhds 1)",
+      "statement_sha256": "d2ae2383c9dfa24ec52a7b3e4fbc3a87d1b1e196cf3575d57c037e8815488543",
+      "statement_typed": "∀ {b μ : ℝ}, 0 < b → 0 < μ → ∀ (tr : McUcbCounterexample.TwoActionUcbTrace b), (∀ (t : ℕ), tr.act t = true → tr.ret t = 0) → Filter.Tendsto (fun (n : ℕ) => tr.mean n false) Filter.atTop (nhds μ) → Filter.Tendsto (fun (n : ℕ) => tr.count n false) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => tr.count n true) Filter.atTop Filter.atTop → Filter.Tendsto (fun (n : ℕ) => (↑(tr.count n true) : ℝ) / ((b / μ) ^ 2 * Real.log (↑n : ℝ))) Filter.atTop (nhds 1)"
+    }
+  ]
+}
