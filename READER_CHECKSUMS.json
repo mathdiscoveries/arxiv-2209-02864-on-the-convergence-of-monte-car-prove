@@ -12,9 +12,9 @@
     },
     {
       "path": "McUcbCounterexample/fidelity-packet-record.json",
-      "source_sha256": "afcd61184dcd76f41d79f3bfd321b3e14a156cbd0d4dbbaa4fe23a907388c17c",
+      "source_sha256": "03c78a9bdfce59443248d7899095f6cb71bc13e5cbe3d1eac560a761ae82829d",
       "source_lines": 390,
-      "reader_sha256": "6776f0cfd912c141306bfac0f3066fe4eba7dbf754aa0fa9aa58bcfa66109c62",
+      "reader_sha256": "4c2be299a579551577ab59b77e0d578650996f6f69784066b4b6f84514873be0",
       "reader_lines": 385,
       "summary": "standalone reader metadata export"
     },
@@ -28,17 +28,17 @@
     },
     {
       "path": "McUcbCounterexample/receipt.json",
-      "source_sha256": "f55db3e6f446ed4d659d6d9ace191a2b18472bd1cdc5ab421c9df0dcc4d858a0",
-      "source_lines": 6149,
-      "reader_sha256": "13887d787fab7b98281d3b7ab46645914488ed50589e0d689ff02691a269063e",
-      "reader_lines": 5386,
+      "source_sha256": "0d686199c46b75462253f1454bbf5260c380dddf63c5638d54f52af996f935c3",
+      "source_lines": 6161,
+      "reader_sha256": "fb9c522430dbd0bd8420b9a872e3d7a1c686acb45925606e20bed91412dbd483",
+      "reader_lines": 5387,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "02163598c5d3bc778a89d14a3cd539afe4a893c9b161a90a3a635753dde276f7",
+      "source_sha256": "8e2bec83e468756f3cc1b1085329f1504bcc276abb5de63b70434ad42115c054",
       "source_lines": 37,
-      "reader_sha256": "ebf2dda28a40a0e2480073183cdccea0d635cc8055ce46284b57aa8a940e33d0",
+      "reader_sha256": "50d29e5cbeb33d4a494b7865cbc10dcaa8ef153c0c834659c1230052fcfca4ed",
       "reader_lines": 39,
       "summary": "reader checksum note added"
     }

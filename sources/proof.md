@@ -57,7 +57,7 @@ Thus at least one branch is immune to all such ties for the given $b$. Sections 
 
 ## 5. Exact two-step alternative
 
-The recovery proof below uses a window of length $40K$. The proof in TwoStep.lean uses a separate argument. After the first departure each earlier action has received a positive return. The spacing of subsequent zero returns implies a linear lower bound on both counts, so the logarithmic losses have vanishing weight.
+The recovery proof below uses a window of length $40K$. The proof in TwoStep.lean uses a separate argument. A departure need not give the previously unsuccessful action a positive return on that round. The Lean lemma `exists_good_of_departure` proves that each earlier action eventually receives a positive return. In fact one action gets such a return during initialization. If the other never did, each of its choices would account for a downstream zero and the departure would contribute a further zero. This strict count gap contradicts the two score comparisons at a sufficiently late transition from a good downstream choice to a zero. Only after establishing eventual positivity for both actions does `count_ge_linear_of_good` apply to both. The spacing of subsequent zero returns implies a linear lower bound on both counts, so the logarithmic losses have vanishing weight.
 
 Here the two returns in each episode coincide. Both states occur once per episode, so the count argument of §1 applies at both. The argument of §3 works with shift zero, $d$ in place of $d_i$, and deterministic good return $d$. If matching persists the claimed wrong entry and count follow immediately. By §4 with $q=1$ a tie is impossible after initialization for algebraic $b/d$.
 

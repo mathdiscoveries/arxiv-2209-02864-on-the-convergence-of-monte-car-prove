@@ -750,10 +750,10 @@ noncomputable def storedSingleBranchRun (rule : UpdateRule) (M : Option ℕ) (b 
     (fun k S => runStoredSingleBranchEpisode rule M b tieRule repeatRule S ω.1 (ω.2 k))
     t
 
-/-- C10 (Direct-start single-branch variant): starting directly at `x₁` (omitting branch 2 and
+/-- C10 (Direct-start single-branch variant): for every algebraic `b > 0`, starting directly at `x₁` (omitting branch 2 and
 `s`), almost surely under `singleBranchCoinMeasure`, simultaneously for every admissible
 stored-policy implementation with uncapped episodes or cap `M ≥ 4`: all 10 reachable pairs
-diverge, omitted states are never visited, and for algebraic `b > 0` assuming `HermiteLindemann`,
+diverge, omitted states are never visited, and assuming `HermiteLindemann`,
 `x₁` has an optimal action with `Q* = 5 / 2`, permanent estimate `1`, and logarithmic count. -/
 theorem storedSingleBranchRun_ae_full (rule : UpdateRule) {M : Option ℕ}
     (hM : ∀ m, M = some m → 4 ≤ m) {b : ℝ} (hb : 0 < b) (hbalg : IsAlgebraic ℚ b) :
