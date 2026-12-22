@@ -20,12 +20,12 @@ sources:
 - title: A permanent action-value error in Monte Carlo UCB for every positive exploration multiplier
   authors:
   - Tyler B. Hughes
-  id: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove
+  id: "https://doi.org/10.5281/zenodo.25532504"
   type: paper
-  location: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove
+  location: "https://doi.org/10.5281/zenodo.25532504"
   relationship: formalizes
   author_endorsement: participated
-  note: The companion paper presents the proof. AI systems performed the discovery, proof drafting, Lean formalization and automated checks under human direction. No human mathematician has yet refereed the proof.
+  note: "The companion paper presents the proof. AI systems performed the discovery, proof drafting, Lean formalization and automated checks under human direction. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove."
 - title: On the Convergence of Monte Carlo UCB for Random-Length Episodic MDPs
   authors:
   - Zixuan Dong
