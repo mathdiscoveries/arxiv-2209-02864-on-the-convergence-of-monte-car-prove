@@ -57,6 +57,8 @@ Thus at least one branch is immune to all such ties for the given $b$. Sections 
 
 ## 5. Exact two-step alternative
 
+The recovery proof below uses a window of length $40K$. The proof in TwoStep.lean uses a separate argument. After the first departure each earlier action has received a positive return. The spacing of subsequent zero returns implies a linear lower bound on both counts, so the logarithmic losses have vanishing weight.
+
 Here the two returns in each episode coincide. Both states occur once per episode, so the count argument of §1 applies at both. The argument of §3 works with shift zero, $d$ in place of $d_i$, and deterministic good return $d$. If matching persists the claimed wrong entry and count follow immediately. By §4 with $q=1$ a tie is impossible after initialization for algebraic $b/d$.
 
 It remains to show that even a single departure from the first two pairings forces recovery. Divide returns and scores by $d$, put $c=b/d$, and write $\lambda_n=c^2\log n$. Let $k_n$ count bad (zero) choices at $y$ after $n$ rounds. Section 2 gives $k_n\sim\lambda_n$. For all $n\ge2$, a bad choice next implies $k_n\le\lambda_n$, by comparison with the good score, which is at least one.
@@ -96,7 +98,3 @@ Both possibilities can occur. For example, take $c=1/((1-1/\sqrt2)\sqrt{\log 3})
 ## 6. Relation to the source argument
 
 In the proof of [Theorem 1, p. 6, immediately before (3)](https://arxiv.org/pdf/2209.02864v2#page=6), convergence of a successor's full average and infinite sampling of the incoming transition are used to infer convergence of the average along those transition samples. In the two-step example with $b=d=1$, the full average at $y$ is $1-k_n/n\to1$. Along visits preceded by the earlier action paired with 1, every return at $y$ is zero, on an infinite subsequence. Both earlier actions are optimal. The time indices are already encoded by the two different states. This exposes the precise failed inference and contradicts the all-pairs assertion even with no loops, cutoff or unreachable pairs. It does not imply failure of the state-value estimates or of greedy control.
-
-## Scope of the computation
-
-The standalone verifier enumerates the paths up to $w$ with both choices at every state, checks the Bellman values in the rational span of $1,\sqrt[3]{2}$, and checks finite traces independently at the two decision states. For the logarithm it reduces the argument to $[1,2]$ by powers of two and bounds the positive series for $2\operatorname{arctanh}((x-1)/(x+1))$ using a geometric tail. Integer square roots then enclose the exploration bonuses. A comparison with overlapping bounds fails the check. The ten-round branch checks range over all binary coin strings, including unused bits when action 1 is selected. The verifier also checks finite ranges of the inequalities in §5. The infinite-time results follow from the arguments above.
