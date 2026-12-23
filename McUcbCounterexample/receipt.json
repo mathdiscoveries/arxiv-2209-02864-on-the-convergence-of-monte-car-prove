@@ -754,17 +754,17 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "McUcbCounterexample/Sanity.lean",
   "source_files": 13,
-  "sources_sha256": "0eb841b1adcf8f3425eb59e89f475c255f4afac1d7b9699c278c3b7785eddd35",
+  "sources_sha256": "a097f7bcf5751706eb2123764d84990e95015c7e14cb5f851fef182d010ee3eb",
   "per_file_sha256": {
     "McUcbCounterexample.lean": "11476f836815d674ad93ebbd3af6c5e9f3fa1fa58858cc783034a2d405c22688",
     "McUcbCounterexample/Asymptotics.lean": "8fb3c0f222cffb91bb46d1a7fc03f6a2639bb6a654df448e54eb4ef1c63cfaaa",
-    "McUcbCounterexample/Defs.lean": "18089034e50f11d9f8ba30938b0411fdc4802a2a20e9f4cdc644df9763e1470c",
+    "McUcbCounterexample/Defs.lean": "9077530344d61f894687df3e87f4d4951dcff09313c7efea9a266a26310a1654",
     "McUcbCounterexample/EpisodeRun.lean": "4a1e87bb264521a090a2c93588cf9d2337e6eff1e047a1314daf6308fa18736e",
-    "McUcbCounterexample/Mdp.lean": "9dc5eafa3a8020100a88dddca7f8fca80e032e159df2188c76c4a0adf0e21a41",
+    "McUcbCounterexample/Mdp.lean": "30a9ebec51683d6880a0cfd04b1f6cd06fea8e76cbe52e3bf11b19a7ad2d53e1",
     "McUcbCounterexample/Pairing.lean": "d09beaae947ed73e8d6a0582e72e3ff89c6a0651155d962635b66bb23ab8b678",
     "McUcbCounterexample/PolicyOpt.lean": "616c512903cd218947ba1b1ddb33980e442daa28f6b419f0517cbb9bd908ab8e",
     "McUcbCounterexample/Sanity.lean": "ae0337a40b42e31cc6efb1de7ac3dd89a62f3d3d90f7bb5a2ec11be4c8d3015e",
-    "McUcbCounterexample/Stochastic.lean": "9b464aae3c4cb0a75b93a57f5027321d67d9420402508aab444327336de01924",
+    "McUcbCounterexample/Stochastic.lean": "8a9265fccd0eae91fcdda6da8a6b7d13369d8eda29bf27e10eb1320a1251652c",
     "McUcbCounterexample/Transcendence.lean": "f3615c9d6a304c8d5c7688ea5e2983476515b4c09cf7bd07c94b815083ffe56e",
     "McUcbCounterexample/TwoStep.lean": "979930f543388b1d62e0880a33a04917d4d489e72f7d59e4ac34b5d5679ea3f6",
     "McUcbCounterexample/Variants.lean": "7f2b68524e6185969c8b2df132ac5b2a1db7bc1b335d540abf2fc5b9570d0592",
@@ -774,12 +774,12 @@
     "McUcbCounterexample/Verify.lean": "017f23228566df7272c39882ded52963f16b46acc95cfe3f5b8f56af5b5cd02b",
     "McUcbCounterexample.lean": "11476f836815d674ad93ebbd3af6c5e9f3fa1fa58858cc783034a2d405c22688",
     "McUcbCounterexample/Asymptotics.lean": "8fb3c0f222cffb91bb46d1a7fc03f6a2639bb6a654df448e54eb4ef1c63cfaaa",
-    "McUcbCounterexample/Defs.lean": "18089034e50f11d9f8ba30938b0411fdc4802a2a20e9f4cdc644df9763e1470c",
+    "McUcbCounterexample/Defs.lean": "9077530344d61f894687df3e87f4d4951dcff09313c7efea9a266a26310a1654",
     "McUcbCounterexample/EpisodeRun.lean": "4a1e87bb264521a090a2c93588cf9d2337e6eff1e047a1314daf6308fa18736e",
-    "McUcbCounterexample/Mdp.lean": "9dc5eafa3a8020100a88dddca7f8fca80e032e159df2188c76c4a0adf0e21a41",
+    "McUcbCounterexample/Mdp.lean": "30a9ebec51683d6880a0cfd04b1f6cd06fea8e76cbe52e3bf11b19a7ad2d53e1",
     "McUcbCounterexample/Pairing.lean": "d09beaae947ed73e8d6a0582e72e3ff89c6a0651155d962635b66bb23ab8b678",
     "McUcbCounterexample/PolicyOpt.lean": "616c512903cd218947ba1b1ddb33980e442daa28f6b419f0517cbb9bd908ab8e",
-    "McUcbCounterexample/Stochastic.lean": "9b464aae3c4cb0a75b93a57f5027321d67d9420402508aab444327336de01924",
+    "McUcbCounterexample/Stochastic.lean": "8a9265fccd0eae91fcdda6da8a6b7d13369d8eda29bf27e10eb1320a1251652c",
     "McUcbCounterexample/Transcendence.lean": "f3615c9d6a304c8d5c7688ea5e2983476515b4c09cf7bd07c94b815083ffe56e",
     "McUcbCounterexample/TwoStep.lean": "979930f543388b1d62e0880a33a04917d4d489e72f7d59e4ac34b5d5679ea3f6",
     "McUcbCounterexample/Variants.lean": "7f2b68524e6185969c8b2df132ac5b2a1db7bc1b335d540abf2fc5b9570d0592",
@@ -810,21 +810,16 @@
       "unclosed_string": false
     },
     "McUcbCounterexample/Defs.lean": {
-      "code_sha256": "bc50edfcbd382c443568d2cf1d3dfe1fa78119f7fd167c58d47a8b22d25f66fc",
-      "code_lines": 116,
+      "code_sha256": "88c61143e9a3bd2c092a0c2af2db312de33939a05aaa57031ef11b49b6e53c09",
+      "code_lines": 134,
       "doc_slots": [
         [
-          9,
+          10,
           false,
           "decl_doc"
         ],
         [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
+          12,
           false,
           "decl_doc"
         ],
@@ -849,77 +844,92 @@
           "decl_doc"
         ],
         [
-          23,
+          18,
           false,
           "decl_doc"
         ],
         [
-          25,
+          24,
           false,
           "decl_doc"
         ],
         [
-          28,
+          26,
           false,
           "decl_doc"
         ],
         [
-          31,
+          29,
           false,
           "decl_doc"
         ],
         [
-          33,
+          32,
           false,
           "decl_doc"
         ],
         [
-          37,
+          34,
           false,
           "decl_doc"
         ],
         [
-          40,
+          38,
           false,
           "decl_doc"
         ],
         [
-          42,
+          41,
           false,
           "decl_doc"
         ],
         [
-          45,
+          43,
           false,
           "decl_doc"
         ],
         [
-          48,
+          46,
           false,
           "decl_doc"
         ],
         [
-          51,
+          49,
           false,
           "decl_doc"
         ],
         [
-          66,
+          52,
           false,
           "decl_doc"
         ],
         [
-          77,
+          67,
           false,
           "decl_doc"
         ],
         [
-          92,
+          78,
           false,
           "decl_doc"
         ],
         [
-          103,
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
           false,
           "decl_doc"
         ]
@@ -1243,8 +1253,8 @@
       "unclosed_string": false
     },
     "McUcbCounterexample/Mdp.lean": {
-      "code_sha256": "2e362ccc17126d0322b9ed6cee97df0a1abc8855d0538844df253ce68c2474a9",
-      "code_lines": 105,
+      "code_sha256": "dd4e0138315e73d56e02f1f840885d24884c678e9e4514d0c08b6b35237b66bd",
+      "code_lines": 91,
       "doc_slots": [
         [
           9,
@@ -1252,37 +1262,32 @@
           "decl_doc"
         ],
         [
-          26,
+          38,
           false,
           "decl_doc"
         ],
         [
-          52,
+          44,
           false,
           "decl_doc"
         ],
         [
-          58,
+          47,
           false,
           "decl_doc"
         ],
         [
-          61,
+          50,
           false,
           "decl_doc"
         ],
         [
-          64,
+          57,
           false,
           "decl_doc"
         ],
         [
           71,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
           false,
           "decl_doc"
         ]
@@ -1739,16 +1744,16 @@
       "unclosed_string": false
     },
     "McUcbCounterexample/Stochastic.lean": {
-      "code_sha256": "2e330affd952c74b8091fa6fd93c511dfdec3a7bf06d66bd81cde13d8a2ea6bd",
-      "code_lines": 398,
+      "code_sha256": "3cf311fcbf09b7b56b7eb9435fccdfe07505ac6438b28aa14d7c8615ce406a59",
+      "code_lines": 396,
       "doc_slots": [
         [
-          9,
+          14,
           false,
           "decl_doc"
         ],
         [
-          16,
+          19,
           false,
           "decl_doc"
         ],
@@ -1758,47 +1763,42 @@
           "decl_doc"
         ],
         [
-          23,
+          27,
           false,
           "decl_doc"
         ],
         [
-          29,
+          52,
           false,
           "decl_doc"
         ],
         [
-          54,
+          84,
           false,
           "decl_doc"
         ],
         [
-          86,
+          156,
           false,
           "decl_doc"
         ],
         [
-          158,
+          195,
           false,
           "decl_doc"
         ],
         [
-          197,
+          258,
           false,
           "decl_doc"
         ],
         [
-          260,
+          273,
           false,
           "decl_doc"
         ],
         [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
+          345,
           false,
           "decl_doc"
         ]
@@ -2372,17 +2372,15 @@
       "McUcbCounterexample.cyclicRun (McUcbCounterexample.EpisodeRun)",
       "McUcbCounterexample.cyclicRun._f (McUcbCounterexample.EpisodeRun)",
       "McUcbCounterexample.cyclicRun.match_1 (McUcbCounterexample.EpisodeRun)",
-      "McUcbCounterexample.cyclicTrans (McUcbCounterexample.Mdp)",
-      "McUcbCounterexample.cyclicTrans._proof_1 (McUcbCounterexample.Mdp)",
-      "McUcbCounterexample.cyclicTrans.match_1 (McUcbCounterexample.Mdp)",
+      "McUcbCounterexample.cyclicTrans (McUcbCounterexample.Defs)",
+      "McUcbCounterexample.cyclicTrans.match_1 (McUcbCounterexample.Defs)",
       "McUcbCounterexample.cyclicVStar (McUcbCounterexample.Defs)",
       "McUcbCounterexample.cyclicVStar.match_1 (McUcbCounterexample.Defs)",
       "McUcbCounterexample.episodeBudget (McUcbCounterexample.EpisodeRun)",
       "McUcbCounterexample.episodeBudget.match_1 (McUcbCounterexample.EpisodeRun)",
       "McUcbCounterexample.extractWActs (McUcbCounterexample.EpisodeRun)",
-      "McUcbCounterexample.fairCoin (McUcbCounterexample.Stochastic)",
-      "McUcbCounterexample.fairCoin._proof_1 (McUcbCounterexample.Stochastic)",
-      "McUcbCounterexample.fairCoin._proof_2 (McUcbCounterexample.Stochastic)",
+      "McUcbCounterexample.fairCoin (McUcbCounterexample.Defs)",
+      "McUcbCounterexample.fairCoin._proof_1 (McUcbCounterexample.Defs)",
       "McUcbCounterexample.fairCoinSeq (McUcbCounterexample.Stochastic)",
       "McUcbCounterexample.generateStoredTraceAux (McUcbCounterexample.EpisodeRun)",
       "McUcbCounterexample.generateTraceAux (McUcbCounterexample.EpisodeRun)",
@@ -2438,10 +2436,10 @@
       "McUcbCounterexample.updateVisitedPolicy (McUcbCounterexample.EpisodeRun)",
       "McUcbCounterexample.zeroCount (McUcbCounterexample.TwoStep)"
     ],
-    "custom_definition_count": 151,
-    "spec_comparator_checked": 135,
+    "custom_definition_count": 149,
+    "spec_comparator_checked": 148,
     "spec_comparator_theorems_checked": 19,
-    "spec_comparator_definitions_checked": 116,
+    "spec_comparator_definitions_checked": 129,
     "spec_mismatches": []
   },
   "kernel_fidelity": {

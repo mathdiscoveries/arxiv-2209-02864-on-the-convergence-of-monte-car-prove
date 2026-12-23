@@ -1,237 +1,256 @@
 {
   "schema_version": 2,
-  "sources_sha256": "0eb841b1adcf8f3425eb59e89f475c255f4afac1d7b9699c278c3b7785eddd35",
   "discipline": "stat-ml",
+  "sources_sha256": "a097f7bcf5751706eb2123764d84990e95015c7e14cb5f851fef182d010ee3eb",
   "scope": {
     "axiom_reports": 103,
-    "specification_definitions": 116,
+    "specification_definitions": 129,
     "compared_theorems": 19,
     "supporting": 84,
-    "note": "Verify.lean has 103 distinct axiom queries, 19 compared theorems and 84 supporting results. Helpers such as the private cyclicRunTraceX1_all_t_eq have no standalone query. The comparator checked 116 definition entries. The domain inventory has 66 explicit model declarations. Runs admit no cap or a cap of at least five actions for the cyclic model, six for certain exit and four for direct start. C6–C8 carry the main theorem designation in Challenge.lean."
+    "note": "Verify.lean has 103 standalone #print axioms queries, covering 19 compared statements and 84 supporting declarations. Other helpers lack standalone reports. The 129 comparator definition checks include generated declarations. The receipt identifies 66 domain definitions for individual grading."
   },
   "claims": [
     {
       "claim_id": "C1",
+      "id": "C1",
+      "is_main": false,
       "informal_statement": "The 10-state non-OPFF cyclic MDP with `d_1 = 1`, `d_2 = 2^(1/3)` has optimal action values `V*(w) = 0`, `V*(h_i) = d_i`, `Q*(y_i, 0) = μ_i = 3d_i/2`, `Q*(y_i, 1) = 0`, `Q*(x_i, 0) = Q*(x_i, 1) = 1 + μ_i ≥ 5/2` over all history-dependent randomized policies (with choosing `0` at both `y_i` optimal and all other choices arbitrary), expected episode length at most `7` from every state under every policy, exact `(1/2)^j` survival at `w`, unbounded episode length, almost-sure termination from every state under every policy, reaches `w` within 5 actions with probability `1`, and revisits `w` with probability `1/2` under every policy.",
       "lean_theorem": "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality",
       "lean_statement_sha256": "ad2fca438a2746a27d60e82f0bf19922b18127f5ceff55fb8e0f38fd51122c12",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The Bellman equalities are accompanied by attainment and upper bounds for arbitrary randomized history policies. The geometric lower tail, limit zero, length bound, arrival by five and revisit by six hold from each state."
+      "justification": "An attained maximum and forced-action bounds with equality establish the table for history-dependent randomized policies. Both y choices of zero suffice with other actions free. The positive lower tail, limit zero, tail sum, length bound, arrival and revisit identities establish the duration and non-OPFF assertions."
     },
     {
       "claim_id": "C1b",
+      "id": "C1b",
+      "is_main": false,
       "informal_statement": "Preassigning an independent sequence of fair coins to successive uses of action `0` at `y_i` realizes the exact fair Bernoulli(`1/2`) transition law for the next unused coin independent of the exposed prefix.",
       "lean_theorem": "McUcbCounterexample.fairCoinSeq_next_indep_prefix",
       "lean_statement_sha256": "d3d61faae49c2cb3b5811db52451299211c967554aebce78770139cf66c92371",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "For each exposed length n, all events on Fin n and both possible values satisfy the product identity and the marginal is one half. The stored run indexes the stream by prior good samples."
+      "justification": "Every subset of the first n bits and either value of bit n satisfy joint factorization and the fair marginal. A good y action uses its prior count as index and increments it once."
     },
     {
       "claim_id": "C2",
+      "id": "C2",
+      "is_main": false,
       "informal_statement": "At any two-action state visited once per round where one action always returns `0` and the other has sample mean `u_n → μ > 0`, with both counts diverging under UCB with constant `b > 0` and arbitrary tie-breaking, the zero-action count satisfies `k_n / ((b / μ)^2 * log n) → 1`.",
       "lean_theorem": "McUcbCounterexample.zero_action_asymptotic_count",
       "lean_statement_sha256": "d2ae2383c9dfa24ec52a7b3e4fbc3a87d1b1e196cf3575d57c037e8815488543",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The false action has mean tending to μ. Both counts diverge by hypothesis. The true action returns zero and its count divided by the stated natural-log expression tends to one.",
+      "justification": "Name the zero action true. The weak maximizer rule allows either choice at equality. Under both diverging counts and the positive limiting mean the normalized count tends to one.",
       "nonvacuous_witness": "McUcbCounterexample.zero_action_asymptotic_count_nonvacuous"
     },
     {
       "claim_id": "C3a",
+      "id": "C3a",
+      "is_main": false,
       "informal_statement": "In branch `i` (`x_i, y_i` with constant shift `1`), if `y_i` has no post-initialization score ties, then the initial bijection `p_i` persists for all rounds `n ≥ 2`",
       "lean_theorem": "McUcbCounterexample.pairing_persists_of_no_ties",
       "lean_statement_sha256": "2816afa75d9a8016977f902955e0a336096110107ba7f1998d05a734b34074e4",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Specialize the arbitrary return shift to one. No tie at the later state suffices for the actual initial pairing at every index, including the first two.",
+      "justification": "At shift one, unequal downstream scores force the initial permutation at every index, including both initial visits. This component needs no limiting assumption.",
       "nonvacuous_witness": "McUcbCounterexample.pairing_persists_of_no_ties_nonvacuous"
     },
     {
       "claim_id": "C3b",
+      "id": "C3b",
+      "is_main": false,
       "informal_statement": "`Q_n(x_i, p_i⁻¹(1)) = 1` after every sample",
       "lean_theorem": "McUcbCounterexample.paired_zero_action_mean_const",
       "lean_statement_sha256": "dcd5cf3ce3afb727b283a3e3b3d9fd2a9dfd7cdb4431511538f7fb64804b9490",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Given the matching proved in C3a, zero downstream returns give upstream mean equal to the shift at each positive count. Take shift one.",
+      "justification": "Given the persistent pairing from C3a, each matched downstream zero gives the same upstream reward. Specialize the shift to one and use the positive-count guard.",
       "nonvacuous_witness": "McUcbCounterexample.paired_zero_action_mean_const_nonvacuous"
     },
     {
-      "claim_id": "C3c",
-      "informal_statement": "Under a constant shift, no downstream ties, divergent counts, zero bad return and positive limiting good mean, pairing persists with constant shifted mean and the logarithmic count equivalent.",
+      "claim_id": "C3",
+      "id": "C3",
+      "is_main": false,
+      "informal_statement": "In branch `i` (`x_i, y_i` with constant shift `1`), if `y_i` has no post-initialization score ties, then the initial bijection `p_i` persists for all rounds `n ≥ 2`, `Q_n(x_i, p_i⁻¹(1)) = 1` after every sample, and on the probability-one event of §1 (where the good-action sample mean at `y_i` converges to `μ_i > 0` and both action counts at `y_i` diverge), `N_n(x_i, p_i⁻¹(1)) / ((b / μ_i)^2 * log n) → 1`.",
       "lean_theorem": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
       "lean_statement_sha256": "3c33ad05aa35f9836644e3aea0bfbe52129e33765c30b4bfb70f2e096bcb5550",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "This pathwise implication combines persistence and the constant mean with the count ratio. The training proof supplies the mean and count limits on the full-measure event.",
+      "justification": "The combined theorem transports the asymptotic count through the permutation. Take shift one and the stated good event for the two count limits and the good mean. C3a and C3b supply the first two conclusions even off that event.",
       "nonvacuous_witness": "McUcbCounterexample.pairing_persistence_of_no_ties_full_nonvacuous"
     },
     {
       "claim_id": "C4a",
-      "informal_statement": "(a) for every positive algebraic `b / d_i`, no post-initialization score tie can occur at `y_i`",
+      "id": "C4a",
+      "is_main": false,
+      "informal_statement": "Assuming the classical Hermite–Lindemann and Gelfond–Schneider transcendence theorems: (a) for every positive algebraic `b / d_i`, no post-initialization score tie can occur at `y_i`",
       "lean_theorem": "McUcbCounterexample.no_tie_of_algebraic_ratio",
       "lean_statement_sha256": "d6bff524208ffdb741f74f59953c0b12368c3d382ec3dd81952a544d4e5c6022",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Negating the conjunction with Hermite–Lindemann excludes any positive-count tie for algebraic b/d and positive b,d. The rational mean ranges over the entire interval.",
+      "justification": "The negated conjunction rules out every positive-count rational tie under Hermite–Lindemann for positive b and d with algebraic ratio.",
       "nonvacuous_witness": "McUcbCounterexample.no_tie_of_algebraic_ratio_nonvacuous"
     },
     {
       "claim_id": "C4b",
+      "id": "C4b",
+      "is_main": false,
       "informal_statement": "(b) for every real `b > 0`, at least one branch `i ∈ {1, 2}` (`d_1 = 1`, `d_2 = 2^(1/3)`) is completely immune to post-initialization score ties for all positive counts and all rational means `q_i ∈ [1, 2]`.",
       "lean_theorem": "McUcbCounterexample.no_simultaneous_branch_ties",
       "lean_statement_sha256": "76e4ef94fb2f56e9fb74303c8a91c777f1da18627e6a8b09064d8f033b7ea4e9",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Under Gelfond–Schneider the two independent existential tie predicates cannot both hold. Their times, counts and rational factors need not coincide.",
+      "justification": "Under Gelfond–Schneider the two existential searches cannot both succeed, even with separately chosen counts and rational factors. Hence one branch excludes all such ties.",
       "nonvacuous_witness": "McUcbCounterexample.no_simultaneous_branch_ties_nonvacuous"
     },
     {
       "claim_id": "C5a",
-      "informal_statement": "(a) if the initial pairing `p` holds forever, then `Q_n(x, p⁻¹(1)) = 0` forever and `N_n(x, p⁻¹(1)) / ((b / d)^2 * log n) → 1`",
+      "id": "C5a",
+      "is_main": false,
+      "informal_statement": "In the two-step deterministic OPFF MDP (`x, y, ∂`, `d > 0`, `b > 0`), pathwise under arbitrary initialization and tie-breaking: (a) if the initial pairing `p` holds forever, then `Q_n(x, p⁻¹(1)) = 0` forever and `N_n(x, p⁻¹(1)) / ((b / d)^2 * log n) → 1`",
       "lean_theorem": "McUcbCounterexample.two_step_persistent_branch",
       "lean_statement_sha256": "a2d0488025bcc99754d19a42c8a5872cf62a69325ec6e45193cf9f5b7c170a85",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The two traces have identical episode returns. For the preimage of true, pairing gives zero whenever sampled and the precise count equivalent.",
+      "justification": "Both states are visited once per episode and earn the same return. Matching always gives the paired action zero mean at positive count and the stated ratio limit. Its initial empty mean is zero.",
       "nonvacuous_witness": "McUcbCounterexample.two_step_persistent_branch_nonvacuous"
     },
     {
       "claim_id": "C5b",
+      "id": "C5b",
+      "is_main": false,
       "informal_statement": "(b) if the pairing ever breaks, then `Q_n(x, a) → d` for both `a ∈ {0, 1}` and `N_n(x, a) / n → 1/2`",
       "lean_theorem": "McUcbCounterexample.two_step_departure_recovery",
       "lean_statement_sha256": "bb8815ebda966e4923e7791ed1f7861d4ac11fecba34ea298380094ee8b3a7fd",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "A single departure suffices for both upstream limits and both half frequencies. The downstream estimates are exact from the second completed episode.",
+      "justification": "One mismatch suffices for both earlier means to tend to d and both frequencies to one half. The later means are exact from the second completed episode.",
       "nonvacuous_witness": "McUcbCounterexample.two_step_departure_recovery_nonvacuous"
     },
     {
       "claim_id": "C5c",
+      "id": "C5c",
+      "is_main": false,
       "informal_statement": "(c) for every positive algebraic `b / d` (assuming Hermite–Lindemann), in particular `b = d = 1`, the pairing holds forever",
       "lean_theorem": "McUcbCounterexample.two_step_algebraic_persistent",
       "lean_statement_sha256": "2ab84b822a2c40248302641dc774a35c61a6c7b07167db0d10793d2b3cbc95e3",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The conjunction of Hermite–Lindemann and any departure is impossible at positive algebraic ratio. This includes the unit parameters.",
+      "justification": "The proposition excludes any mismatch under Hermite–Lindemann with positive algebraic b/d. The unit case has ratio one.",
       "nonvacuous_witness": "McUcbCounterexample.two_step_algebraic_persistent_nonvacuous"
     },
     {
       "claim_id": "C5d",
+      "id": "C5d",
+      "is_main": false,
       "informal_statement": "(d) for `c = 1 / ((1 - 1 / √2) * √(log 3))`, both outcomes occur under valid tie-breaking rules",
       "lean_theorem": "McUcbCounterexample.two_step_tie_both_outcomes",
       "lean_statement_sha256": "e7e3703620e23977b047ff094300491828904c1d13bfda0fc728669896705ad0",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Existence uses d = 1 and b = c. One legal infinite pair matches always and another departs. Scaling all returns and b by the same positive d preserves every comparison at this ratio."
+      "justification": "Two infinite admissible trace pairs realize persistence and departure at the displayed ratio with d=1. Multiplying b and rewards by d>0 scales each score by d and preserves all comparisons."
     },
     {
       "claim_id": "C5e",
+      "id": "C5e",
+      "is_main": false,
       "informal_statement": "(e) in the `b = d = 1` specialization (proof §6), the full average over all downstream visits at `y` is `1 - k_n / n → 1`, whereas (assuming Hermite–Lindemann) along the infinite subsequence of visits preceded by the earlier action paired with `1`, every return at `y` is `0` (and its empirical mean at `x` is permanently `0`).",
       "lean_theorem": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
       "lean_statement_sha256": "70f5f92f853366bdca13ed1dccdf4cff0b5a41b274a82e613d7865c7c5f60182",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The full mean identity for positive n and its limit are unconditional here. Hermite–Lindemann implies a fixed paired action occurs arbitrarily late with zero downstream return on all occurrences.",
+      "justification": "For n positive the full mean has the asserted identity and limit without any transcendence assumption. Hermite–Lindemann gives a diverging incoming count with zero on every selected return and every sampled mean.",
       "nonvacuous_witness": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence_nonvacuous"
     },
     {
       "claim_id": "C6",
+      "id": "C6",
+      "is_main": true,
       "informal_statement": "For each `b > 0`, either update rule (every-visit uncapped or first-visit uncapped or with cap `M ≥ 5`), every initialization, every nonanticipating history-dependent tie rule, stored policy retention on unvisited states, and every optional per-occurrence repeat-pair override, with probability one every nonterminal state-action pair `(st, a)` of the 10-state cyclic MDP is sampled infinitely often.",
       "lean_theorem": "McUcbCounterexample.storedCyclicRun_all_pairs_diverge",
       "lean_statement_sha256": "cccab16019e3fa652bc4f1a694d6106a75f5200670305042beedd47cd7800841",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "For either rule and no cap or a cap of at least five, one full-measure set works for all supplied policies and callbacks. Both counts at each of ten states tend to infinity without any transcendence input.",
+      "justification": "For either update, no cutoff or m at least five, and fixed positive b, the full-measure event precedes all implementation choices. Counts tend to infinity for both actions at all ten states, including the repeating tail.",
       "nonvacuous_witness": "McUcbCounterexample.storedCyclicRun_all_pairs_diverge_nonvacuous"
     },
     {
       "claim_id": "C7",
+      "id": "C7",
+      "is_main": true,
       "informal_statement": "For each `b > 0`, either update rule (uncapped or cap `M ≥ 5`), every initialization, every nonanticipating history-dependent tie rule, and every optional per-occurrence repeat-pair override, assuming Gelfond–Schneider, with probability one for at least one branch `i ∈ {1, 2}` there is an optimal action `a` at `x_i` with `Q*(x_i, a) = 1 + 3d_i/2 ≥ 5/2`, estimate permanently equal to `1` after every sample, and `N(x_i, a) / ((b / (3d_i/2))^2 * log N(x_i)) → 1`.",
       "lean_theorem": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
       "lean_statement_sha256": "f98a594f41873c52add97d17b76a1d2ce5ac7599060758276eb629ed5e5c43f2",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Under Gelfond–Schneider the disjunction gives a fixed action in at least one branch with optimum at least 5/2, mean one at every positive count and the ratio limit using the local total. C1 identifies the optimum and C6 supplies sampling.",
+      "justification": "Gelfond–Schneider gives a branch disjunction with a fixed action for all positive counts, exact optimum and gap, and the ratio limit in local total visits. C1 identifies optimality and C6 ensures actual sampling.",
       "nonvacuous_witness": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_nonvacuous"
     },
     {
       "claim_id": "C8",
+      "id": "C8",
+      "is_main": true,
       "informal_statement": "For every positive algebraic `b`, either update rule (uncapped or cap `M ≥ 5`), every initialization, every nonanticipating history-dependent tie rule, and every optional per-occurrence repeat-pair override, assuming Hermite–Lindemann, with probability one the permanent error (`Q(x_i, a) = 1` vs `Q*(x_i, a) = 1 + 3d_i/2 ≥ 5/2`) and logarithmic count law hold in both branches `i = 1, 2`.",
       "lean_theorem": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
       "lean_statement_sha256": "6db97e6063bf2e1bf3222b7d13c5fe55ec6cdc1463a8b1b68d9929468fc35e2e",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Algebraicity is an outer hypothesis. Under Hermite–Lindemann both branches have their own fixed action and both exact local count equivalents.",
+      "justification": "Algebraicity of positive b is an outer premise. Under Hermite–Lindemann each branch has its own fixed action with the permanent error and local count asymptotic.",
       "nonvacuous_witness": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic_nonvacuous"
     },
     {
       "claim_id": "C9a",
+      "id": "C9a",
+      "is_main": false,
       "informal_statement": "For the bounded-length OPFF variant replacing the transition at `w` by certain termination (uncapped or cap `M ≥ 6`), the transition kernel is acyclic with zero state revisits, every episode has length at most `6`, optimal values `V*, Q*` over all history-dependent randomized policies are preserved",
       "lean_theorem": "McUcbCounterexample.certainExit_mdp_properties",
       "lean_statement_sha256": "eeb8cc138b117dad2e0e9458b8101fd4dcdf12e04f507b4839b13e526e64bbf1",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "Decreasing rank rules out revisits. Survival vanishes by six, and generated paths are duplicate-free with length at most six. The cyclic optimum is attained and bounds every continuation."
+      "justification": "Positive nonterminal edges decrease rank. Generated traces have no duplicates and length at most six. Survival vanishes by six for every policy and the original optima are attained with the same forced-action values."
     },
     {
       "claim_id": "C9b",
-      "informal_statement": "With certain exit and no cap or cap at least six, every pair is sampled infinitely often almost surely. Gelfond–Schneider gives failure in one branch and Hermite–Lindemann gives both branches for algebraic multipliers.",
+      "id": "C9b",
+      "is_main": false,
+      "informal_statement": "The sampling and permanent-error conclusions hold for the certain-exit process, with the same premises for the errors.",
       "lean_theorem": "McUcbCounterexample.storedCertainExitRun_ae_full",
       "lean_statement_sha256": "00d7b227e7fba860ffd9c2257e5b861a746abd4951dea022c90c7a328d022f5b",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Certain exit with no cap or at least six steps gives all twenty count limits. The one-branch and two-branch error clauses carry the stated separate premises and local rates.",
+      "justification": "At cap six or greater, or without a cap, sampling holds for all 20 pairs simultaneously across implementations. The error and count results use Gelfond–Schneider for one branch and Hermite–Lindemann with algebraic b for both.",
       "nonvacuous_witness": "McUcbCounterexample.storedCertainExitRun_ae_full_nonvacuous"
     },
     {
       "claim_id": "C10",
+      "id": "C10",
+      "is_main": false,
       "informal_statement": "Starting directly at `x_1` and omitting the other branch and `s` (uncapped or cap `M ≥ 4`), for every positive algebraic `b` and every admissible stored-policy implementation, with probability one all 10 reachable pairs at `x_1, z_1, y_1, h_1, w` are sampled infinitely often, all omitted states are never visited, and assuming Hermite–Lindemann there is an optimal action `a` at `x_1` with `Q*(x_1, a) = 5/2`, estimate permanently equal to `1` after every sample, and `N(x_1, a) / ((b / (3/2))^2 * log N(x_1)) → 1`.",
       "lean_theorem": "McUcbCounterexample.storedSingleBranchRun_ae_full",
       "lean_statement_sha256": "82d50b0b407571caf3fb3c1a7240df8c61394acd0ffcf98dfba21d86f738d2c4",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Starting at x1, the five reachable states form a closed subsystem up to termination. The ten other counts remain zero. Algebraicity applies throughout and only the error and rate require Hermite–Lindemann.",
+      "justification": "Positive algebraic b scopes over the whole result. The x₁ start and cap of at least four when present give ten diverging counts and zero counts off the reachable subset at every time. Hermite–Lindemann implies the fixed 5/2 versus 1 error and the stated local ratio.",
       "nonvacuous_witness": "McUcbCounterexample.storedSingleBranchRun_ae_full_nonvacuous"
     }
   ],
@@ -239,873 +258,858 @@
     {
       "declaration": "McUcbCounterexample.EpisodeTable.mean",
       "kind": "division_operator",
-      "justification": "The denominator is a real cast of the action count. Zero initializes an unsampled estimate to zero. Untried priority protects comparisons and sampled identities require a positive count."
+      "justification": "The divisor is the real cast of the pair count. Zero agrees with initialization, and untried actions have priority before score comparisons."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace",
       "kind": "division_operator",
-      "justification": "The division comes from the trace UCB field. Distinct first choices give both counts positive whenever the comparison applies, at t ≥ 2. The quotient is real."
+      "justification": "The trace uses real sample means. Distinct initial actions make both counts positive for every required score comparison at t ≥ 2. Empty means are zero. Generated declarations preserve this rule."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace.count",
       "kind": "shadows_library_name",
-      "justification": "The qualified trace count is defined directly as a filtered Finset cardinality over prior indices. No call resolves to Nat.count."
+      "justification": "The qualified field counts a filtered Finset.range by cardinality. Its arguments and type distinguish it from Nat.count."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace.mean",
       "kind": "division_operator",
-      "justification": "The denominator is a real cast of the action count. Zero initializes an unsampled estimate to zero. Untried priority protects comparisons and sampled identities require a positive count."
+      "justification": "The trace uses real sample means. Distinct initial actions make both counts positive for every required score comparison at t ≥ 2. Empty means are zero. Generated declarations preserve this rule."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk",
       "kind": "division_operator",
-      "justification": "The division comes from the trace UCB field. Distinct first choices give both counts positive whenever the comparison applies, at t ≥ 2. The quotient is real."
+      "justification": "The trace uses real sample means. Distinct initial actions make both counts positive for every required score comparison at t ≥ 2. Empty means are zero. Generated declarations preserve this rule."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk.inj",
       "kind": "division_operator",
-      "justification": "The division comes from the trace UCB field. Distinct first choices give both counts positive whenever the comparison applies, at t ≥ 2. The quotient is real."
+      "justification": "The trace uses real sample means. Distinct initial actions make both counts positive for every required score comparison at t ≥ 2. Empty means are zero. Generated declarations preserve this rule."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace.mk.injEq",
       "kind": "division_operator",
-      "justification": "The division comes from the trace UCB field. Distinct first choices give both counts positive whenever the comparison applies, at t ≥ 2. The quotient is real."
+      "justification": "The trace uses real sample means. Distinct initial actions make both counts positive for every required score comparison at t ≥ 2. Empty means are zero. Generated declarations preserve this rule."
     },
     {
       "declaration": "McUcbCounterexample.TwoActionUcbTrace.rec",
       "kind": "division_operator",
-      "justification": "The division comes from the trace UCB field. Distinct first choices give both counts positive whenever the comparison applies, at t ≥ 2. The quotient is real."
+      "justification": "The trace uses real sample means. Distinct initial actions make both counts positive for every required score comparison at t ≥ 2. Empty means are zero. Generated declarations preserve this rule."
     },
     {
       "declaration": "McUcbCounterexample.branchScale",
       "kind": "division_operator",
-      "justification": "The real exponent 1/3 has nonzero denominator and gives the positive cube root of two."
+      "justification": "The exponent is a real third with denominator three. The base two is positive, giving the positive cube root."
     },
     {
       "declaration": "McUcbCounterexample.certainExitPolicyLen",
       "kind": "junk_value_api",
-      "justification": "Horizon zero is included. The rank bound on truncated length gives an upper bound of six."
+      "justification": "Horizon zero is included. The finite truncations are bounded above by certainExitPolicyLenFin_le_rank, so the real supremum is taken over a nonempty bounded set."
     },
     {
       "declaration": "McUcbCounterexample.certainExitPolicyLenFin",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.certainExitPolicySurviveProb",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.certainExitPolicyVal",
       "kind": "junk_value_api",
-      "justification": "The family includes horizon zero and equals the bounded cyclic return family at each horizon by certainExitPolicyValFin_eq_cyclic."
+      "justification": "Horizon zero is included. The finite truncations are bounded above by certainExitPolicyValFin_eq_cyclic and policyValFin_le_vStar, so the real supremum is taken over a nonempty bounded set."
     },
     {
       "declaration": "McUcbCounterexample.certainExitPolicyValFin",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.cyclicMaxExpLen",
       "kind": "division_operator",
-      "justification": "The halves in the transition, value or length formulas are real divisions by the fixed positive number two, preserving fractional values."
+      "justification": "The half-integer length bounds use real division by two, retaining their fractional parts."
     },
     {
       "declaration": "McUcbCounterexample.cyclicQStar",
       "kind": "division_operator",
-      "justification": "The halves in the transition, value or length formulas are real divisions by the fixed positive number two, preserving fractional values."
+      "justification": "The two equiprobable outcomes enter through real averages with divisor two. Exit has zero continuation."
     },
     {
       "declaration": "McUcbCounterexample.cyclicTrans",
       "kind": "division_operator",
-      "justification": "The halves in the transition, value or length formulas are real divisions by the fixed positive number two, preserving fractional values."
+      "justification": "Each split uses the positive real mass one half. The two alternatives exhaust the row."
     },
     {
       "declaration": "McUcbCounterexample.cyclicVStar",
       "kind": "division_operator",
-      "justification": "The halves in the transition, value or length formulas are real divisions by the fixed positive number two, preserving fractional values."
+      "justification": "The good mean factor and branch average use real halves with nonzero denominator two."
     },
     {
       "declaration": "McUcbCounterexample.cyclic_mdp_full_properness_and_optimality",
       "kind": "division_operator",
-      "justification": "The halves in the transition, value or length formulas are real divisions by the fixed positive number two, preserving fractional values."
+      "justification": "The optimal values, 5/2 bound, geometric tail and revisit probability all use real division by two."
     },
     {
       "declaration": "McUcbCounterexample.fairCoin",
       "kind": "division_operator",
-      "justification": "Each half uses extended nonnegative reals with finite nonzero denominator two. The two disjoint Boolean atoms have total mass one."
+      "justification": "One half is an extended nonnegative real mass with finite nonzero denominator two. The marginal and joint identities use multiplication even for a null prefix event."
     },
     {
       "declaration": "McUcbCounterexample.fairCoinSeq_next_indep_prefix",
       "kind": "division_operator",
-      "justification": "Each half uses extended nonnegative reals with finite nonzero denominator two. The two disjoint Boolean atoms have total mass one."
+      "justification": "One half is an extended nonnegative real mass with finite nonzero denominator two. The marginal and joint identities use multiplication even for a null prefix event."
     },
     {
       "declaration": "McUcbCounterexample.no_tie_of_algebraic_ratio",
       "kind": "division_operator",
-      "justification": "The ratio b/d uses real division with strictly positive scale d from the theorem hypotheses."
+      "justification": "The real scale d is strictly positive before the algebraicity premise uses b/d."
     },
     {
       "declaration": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
       "kind": "division_operator",
-      "justification": "Both the bonus multiplier and the limiting good mean or deterministic reward are strictly positive. The real logarithmic normalizer is positive from n = 2 onward."
+      "justification": "The exploration multiplier and limiting good reward are positive. The logarithm is positive for n ≥ 2, so the real ratio has a positive denominator eventually. The initial indices do not affect the limit."
     },
     {
       "declaration": "McUcbCounterexample.pairing_persistence_of_no_ties_full",
       "kind": "junk_value_api",
-      "justification": "The argument of Real.log is the real local index n. Eventually n ≥ 2, so the natural logarithm is positive and its value at zero is immaterial."
+      "justification": "The exploration multiplier and limiting good reward are positive. The logarithm is positive for n ≥ 2, so the real ratio has a positive denominator eventually. The initial indices do not affect the limit."
     },
     {
       "declaration": "McUcbCounterexample.policyLen",
       "kind": "junk_value_api",
-      "justification": "The horizon family includes zero and policyLenFin_le_maxExpLen bounds it by the finite duration table."
+      "justification": "Horizon zero is included. The finite truncations are bounded above by policyLenFin_le_maxExpLen, so the real supremum is taken over a nonempty bounded set."
     },
     {
       "declaration": "McUcbCounterexample.policyLenFin",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.policyReachWProb",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.policyRevisitWProb",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.policySurviveProb",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.policyVal",
       "kind": "junk_value_api",
-      "justification": "Horizon zero supplies a value and policyValFin_le_vStar bounds the family above by the finite optimal table."
+      "justification": "Horizon zero is included. The finite truncations are bounded above by policyValFin_le_vStar, so the real supremum is taken over a nonempty bounded set."
     },
     {
       "declaration": "McUcbCounterexample.policyValFin",
       "kind": "nat_truncating_sub",
-      "justification": "The probability p is real by HistRandPolicy.probFalse and lies in [0,1]. Its complement 1 − p uses real subtraction."
+      "justification": "The policy probability p is real and lies in [0,1]. Its complement 1 − p uses real subtraction and is nonnegative."
     },
     {
       "declaration": "McUcbCounterexample.storedCertainExitRun_ae_full",
       "kind": "division_operator",
-      "justification": "The branch scale and b are positive. The local total diverges by the sampling result, so the real log denominator is eventually positive. Constant fractions use denominator two."
+      "justification": "The local x total diverges by C9b on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedCertainExitRun_ae_full",
       "kind": "junk_value_api",
-      "justification": "The logarithm is evaluated on the local total. Infinite sampling makes that total at least two eventually, so totalization on the initial prefix cannot change the limit."
+      "justification": "The local x total diverges by C9b on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
       "kind": "division_operator",
-      "justification": "The branch scale and b are positive. The local total diverges by the sampling result, so the real log denominator is eventually positive. Constant fractions use denominator two."
+      "justification": "The local x total diverges by C6 on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence",
       "kind": "junk_value_api",
-      "justification": "The logarithm is evaluated on the local total. Infinite sampling makes that total at least two eventually, so totalization on the initial prefix cannot change the limit."
+      "justification": "The local x total diverges by C6 on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
       "kind": "division_operator",
-      "justification": "The branch scale and b are positive. The local total diverges by the sampling result, so the real log denominator is eventually positive. Constant fractions use denominator two."
+      "justification": "The local x total diverges by C6 on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedCyclicRun_ae_nonconvergence_algebraic",
       "kind": "junk_value_api",
-      "justification": "The logarithm is evaluated on the local total. Infinite sampling makes that total at least two eventually, so totalization on the initial prefix cannot change the limit."
+      "justification": "The local x total diverges by C6 on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedSingleBranchRun_ae_full",
       "kind": "division_operator",
-      "justification": "The branch scale and b are positive. The local total diverges by the sampling result, so the real log denominator is eventually positive. Constant fractions use denominator two."
+      "justification": "The local x total diverges by C10 on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.storedSingleBranchRun_ae_full",
       "kind": "junk_value_api",
-      "justification": "The logarithm is evaluated on the local total. Infinite sampling makes that total at least two eventually, so totalization on the initial prefix cannot change the limit."
+      "justification": "The local x total diverges by C10 on a full-measure event. Its logarithm is eventually positive, as is the squared exploration-to-reward ratio. All fixed fractions use positive real denominators."
     },
     {
       "declaration": "McUcbCounterexample.two_step_algebraic_persistent",
       "kind": "division_operator",
-      "justification": "The ratio b/d uses real division with strictly positive scale d from the theorem hypotheses."
+      "justification": "The real scale d is strictly positive before the algebraicity premise uses b/d."
     },
     {
       "declaration": "McUcbCounterexample.two_step_departure_recovery",
       "kind": "division_operator",
-      "justification": "The frequency has real denominator n, positive eventually at infinity. Its target is the real fraction one half."
+      "justification": "The real frequency is evaluated as n tends to infinity, so n is eventually positive. The target half uses real division."
     },
     {
       "declaration": "McUcbCounterexample.two_step_persistent_branch",
       "kind": "division_operator",
-      "justification": "Both the bonus multiplier and the limiting good mean or deterministic reward are strictly positive. The real logarithmic normalizer is positive from n = 2 onward."
+      "justification": "The exploration multiplier and limiting good reward are positive. The logarithm is positive for n ≥ 2, so the real ratio has a positive denominator eventually. The initial indices do not affect the limit."
     },
     {
       "declaration": "McUcbCounterexample.two_step_persistent_branch",
       "kind": "junk_value_api",
-      "justification": "The argument of Real.log is the real local index n. Eventually n ≥ 2, so the natural logarithm is positive and its value at zero is immaterial."
+      "justification": "The exploration multiplier and limiting good reward are positive. The logarithm is positive for n ≥ 2, so the real ratio has a positive denominator eventually. The initial indices do not affect the limit."
     },
     {
       "declaration": "McUcbCounterexample.two_step_tie_both_outcomes",
       "kind": "division_operator",
-      "justification": "The positive log of three has positive square root. Since √2 exceeds one, 1 − 1/√2 and hence the entire denominator are strictly positive."
+      "justification": "The positive root of two exceeds one and log 3 is positive. Thus both roots have positive arguments and the product in the denominator is strictly positive."
     },
     {
       "declaration": "McUcbCounterexample.two_step_tie_both_outcomes",
       "kind": "junk_value_api",
-      "justification": "The positive log of three has positive square root. Since √2 exceeds one, 1 − 1/√2 and hence the entire denominator are strictly positive."
+      "justification": "The positive root of two exceeds one and log 3 is positive. Thus both roots have positive arguments and the product in the denominator is strictly positive."
     },
     {
       "declaration": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
       "kind": "division_operator",
-      "justification": "Both ratios divide by real n. The finite identity is guarded by n > 0 and the limit is unchanged by the value at zero."
+      "justification": "The finite identity assumes positive n. In the limit n is eventually positive and both sample fractions use real division."
     },
     {
       "declaration": "McUcbCounterexample.two_step_unit_full_average_vs_subsequence",
       "kind": "nat_truncating_sub",
-      "justification": "Both counts are cast to real before division. The subtraction from one is real and the identity requires positive n."
+      "justification": "The count and n are cast to real numbers before division. The complement is real subtraction at positive n."
     },
     {
       "declaration": "McUcbCounterexample.ucbBonus",
       "kind": "division_operator",
-      "justification": "After initialization the state total is at least two and both action counts are positive. Thus log is positive, division is real and the square root has positive argument. Untried actions have separate priority."
+      "justification": "Untried priority ensures positive action counts and total at least two whenever the score comparison is required. Thus log and the real square root have positive arguments."
     },
     {
       "declaration": "McUcbCounterexample.ucbBonus",
       "kind": "junk_value_api",
-      "justification": "After initialization the state total is at least two and both action counts are positive. Thus log is positive, division is real and the square root has positive argument. Untried actions have separate priority."
+      "justification": "Untried priority ensures positive action counts and total at least two whenever the score comparison is required. Thus log and the real square root have positive arguments."
     },
     {
       "declaration": "McUcbCounterexample.uncappedBudget",
       "kind": "junk_value_api",
-      "justification": "Nat.find is applied only with a witness of termination. A first true index j needs j+1 tail actions after at most five earlier actions. The all-false fallback is null even across countably many episodes."
+      "justification": "Nat.find takes an existence proof and selects the first exit bit. The separate fallback is unused almost surely by Stochastic.lean 196–235 and Variants.lean 703–727."
     },
     {
       "declaration": "McUcbCounterexample.zero_action_asymptotic_count",
       "kind": "division_operator",
-      "justification": "Both the bonus multiplier and the limiting good mean or deterministic reward are strictly positive. The real logarithmic normalizer is positive from n = 2 onward."
+      "justification": "The exploration multiplier and limiting good reward are positive. The logarithm is positive for n ≥ 2, so the real ratio has a positive denominator eventually. The initial indices do not affect the limit."
     },
     {
       "declaration": "McUcbCounterexample.zero_action_asymptotic_count",
       "kind": "junk_value_api",
-      "justification": "The argument of Real.log is the real local index n. Eventually n ≥ 2, so the natural logarithm is positive and its value at zero is immaterial."
+      "justification": "The exploration multiplier and limiting good reward are positive. The logarithm is positive for n ≥ 2, so the real ratio has a positive denominator eventually. The initial indices do not affect the limit."
     }
   ],
   "domain_model_checks": [
     {
-      "decl": "McUcbCounterexample.CyclicState",
+      "decl": "McUcbCounterexample.policyRevisitWProb",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Ten distinct nonterminal constructors cover s, two four-state branches and w. Option.none encodes absorption separately."
-    },
-    {
-      "decl": "McUcbCounterexample.branchScale",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The two positive scales are exactly one and the real cube root of two, fixed independently of b."
-    },
-    {
-      "decl": "McUcbCounterexample.cyclicReward",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The direct x choice or its detour earns one in total. Good y and h each pay their branch scale. All other rewards vanish."
-    },
-    {
-      "decl": "McUcbCounterexample.cyclicTrans",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Both start successors and the two good-action successors have half mass. Only w has a self-loop, balanced by half mass on termination."
+      "notes": "An immediate w self-loop is exactly the revisit event after reaching w. The recursion allows no revisit at horizon zero."
     },
     {
       "decl": "McUcbCounterexample.cyclicExpected",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Each nonterminal successor occurs once in the weighted sum. Missing terminal mass contributes zero."
+      "notes": "All ten nonterminal continuation terms occur once with their transition weights. Absorption contributes zero."
     },
     {
-      "decl": "McUcbCounterexample.cyclicVStar",
+      "decl": "McUcbCounterexample.CyclicState",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The listed state values agree with the greatest attainable policy values in C1, including zero at w."
+      "notes": "Two groups of four states together with s and w give ten nonterminal states. The option type adds absorption separately."
     },
     {
-      "decl": "McUcbCounterexample.cyclicQStar",
+      "decl": "McUcbCounterexample.cyclicTrans",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "C1 checks both the immediate reward plus optimal continuation and attainment after a forced action. Both x actions earn one plus the good mean."
-    },
-    {
-      "decl": "McUcbCounterexample.cyclicMaxExpLen",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The table starts at two at w and reaches 13/2 at s by the longer routes. C1 uses it as an upper bound."
+      "notes": "The s split, direct and detour routes, good-action split and fair loop or exit at w agree with the table for each action."
     },
     {
       "decl": "McUcbCounterexample.HistRandPolicy",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "An arbitrary probability in [0,1] for action false depends on the full reverse history and current state. The action complement accounts for true."
-    },
-    {
-      "decl": "McUcbCounterexample.policyValFin",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Horizon zero pays zero. Each weighted action earns its current reward before recursion with that pair added to the history."
-    },
-    {
-      "decl": "McUcbCounterexample.policyLenFin",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "At a positive horizon each action costs one step, followed by the expected remaining duration."
-    },
-    {
-      "decl": "McUcbCounterexample.policyLen",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The supremum over truncated durations starts with empty history. The tail sum and finite upper bound justify the expectation."
-    },
-    {
-      "decl": "McUcbCounterexample.policyVal",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Nonnegative rewards give increasing truncated values bounded above by the optimum. Their supremum is the expected total return."
-    },
-    {
-      "decl": "McUcbCounterexample.optHistPolicy",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Always choosing false is one simultaneous maximizer. C1 also covers arbitrary choices away from the two y states."
-    },
-    {
-      "decl": "McUcbCounterexample.policySurviveProb",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Starting alive gives probability one at horizon zero. Recursion discards terminal mass, hence measures survival strictly past the horizon."
+      "notes": "Any probability of action zero in [0,1] may depend on the current state and the complete reversed state-action history. Rewards are determined by those pairs."
     },
     {
       "decl": "McUcbCounterexample.policyReachWProb",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Initial presence counts as arrival. Before arrival the kernel averages the next shorter horizon."
+      "notes": "Hitting w counts immediately even at horizon zero. Other states average the remaining hitting probability over actions and successors."
     },
     {
-      "decl": "McUcbCounterexample.policyRevisitWProb",
+      "decl": "McUcbCounterexample.policySurviveProb",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, policy values and proof §1",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "At w a self-transition succeeds immediately and the alternative terminates. Before w both actions recurse on the history."
+      "notes": "A nonterminal start survives zero steps. Recursing only through nonterminal successors computes the strict tail P(T>k)."
     },
     {
-      "decl": "McUcbCounterexample.fairCoin",
+      "decl": "McUcbCounterexample.policyLenFin",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §1, preassigned independent Bernoulli transitions",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The two disjoint Boolean point masses each carry probability one half."
+      "notes": "The recursion adds one current action and averages the remaining truncated duration using the updated history."
+    },
+    {
+      "decl": "McUcbCounterexample.cyclicMaxExpLen",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Worst-case continuation adds one per step, with geometric mean two at w and an optional h visit of probability one half at y. The highest bound is 13/2."
+    },
+    {
+      "decl": "McUcbCounterexample.policyLen",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The supremum of truncated durations gives expected length by the nonnegative tail sum. The statewise bounds keep it finite."
+    },
+    {
+      "decl": "McUcbCounterexample.optHistPolicy",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Always taking action zero realizes a maximum. This example does not constrain the policies used for the upper bound."
+    },
+    {
+      "decl": "McUcbCounterexample.policyVal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Nonnegative rewards yield increasing truncated values bounded by the Bellman table, so their supremum is the expected total return."
+    },
+    {
+      "decl": "McUcbCounterexample.policyValFin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Zero remaining steps pay zero. Each action contributes immediate reward and transition-weighted continuation with its own new history."
+    },
+    {
+      "decl": "McUcbCounterexample.cyclicReward",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Direct x and detour z pay one. Good y and h pay their branch scale. The remaining rewards vanish."
+    },
+    {
+      "decl": "McUcbCounterexample.branchScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The first scale is one and the other is the positive real cube root of two."
+    },
+    {
+      "decl": "McUcbCounterexample.cyclicQStar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For each prescribed first action the table gives immediate reward plus optimal continuation. C1 proves both the upper bound and attainment."
+    },
+    {
+      "decl": "McUcbCounterexample.cyclicVStar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, episodic return and optimality, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The table averages the two branch values at s and uses the better y action. C1 proves maximality over randomized history policies."
     },
     {
       "decl": "McUcbCounterexample.fairCoinSeq",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §1, preassigned independent Bernoulli transitions",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §1, independent preassigned transition coins",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The countable product supplies independent coordinates. C1b covers every event on any fixed finite prefix."
+      "notes": "The countable product supplies independent fair bits, with the next-bit identity proved for arbitrary finite prefix events."
     },
     {
-      "decl": "McUcbCounterexample.CyclicCoinSpace",
+      "decl": "McUcbCounterexample.fairCoin",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §1, preassigned independent Bernoulli transitions",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §1, independent preassigned transition coins",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The factors encode one start sequence, two streams indexed by good plays, and a separate tail sequence per episode."
-    },
-    {
-      "decl": "McUcbCounterexample.cyclicCoinMeasure",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §1, preassigned independent Bernoulli transitions",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The nested products make the branch, good-action and tail draws independent, including across tail rows."
-    },
-    {
-      "decl": "McUcbCounterexample.ucbBonus",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The real natural logarithm uses the state total and the denominator counts one action. The multiplier stands outside the square root."
-    },
-    {
-      "decl": "McUcbCounterexample.ucbScore",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Adding the bonus to the empirical mean yields the index for tried actions."
-    },
-    {
-      "decl": "McUcbCounterexample.TwoActionUcbTrace",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §§2–3, two-action counts and initial pairing",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The first two actions differ. From then on a weak comparison with the other action permits either maximizer on ties."
+      "notes": "Two Dirac masses of weight one half give a probability measure on both Boolean outcomes."
     },
     {
       "decl": "McUcbCounterexample.TwoActionUcbTrace.count",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §§2–3, two-action counts and initial pairing",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Filtering indices strictly below the current index counts earlier plays of just one action."
+      "notes": "Filtering indices strictly before t counts exactly the samples available to the next choice."
     },
     {
-      "decl": "McUcbCounterexample.TwoActionUcbTrace.sumRet",
+      "decl": "McUcbCounterexample.TwoActionUcbTrace",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §§2–3, two-action counts and initial pairing",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The finite sum uses the same prior indices as the action count and includes exactly their returns."
+      "notes": "Distinct initial choices implement untried priority. Subsequent weak score comparisons allow every maximizer on the local visit clock."
+    },
+    {
+      "decl": "McUcbCounterexample.ucbScore",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The index adds the exploration bonus to the empirical return without discount or extra factors."
+    },
+    {
+      "decl": "McUcbCounterexample.ucbBonus",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The natural logarithm uses total local visits and the divisor is the count of the candidate action. The multiplier b covers both stated conventions."
     },
     {
       "decl": "McUcbCounterexample.TwoActionUcbTrace.mean",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §§2–3, two-action counts and initial pairing",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The real quotient is the empirical mean at positive counts and initializes to zero."
+      "notes": "The filtered sum divided by the corresponding count gives the sample mean, with zero for empty samples."
+    },
+    {
+      "decl": "McUcbCounterexample.TwoActionUcbTrace.sumRet",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only previously observed returns of the chosen action enter its numerator."
     },
     {
       "decl": "McUcbCounterexample.initialPerm",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §§2–3, two-action counts and initial pairing",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §3, pairing of successive local visits",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Matching the first pair and then the remaining pair defines a bijection since each trace tries both actions."
+      "notes": "The two distinct first actions at each state determine the unique matching bijection from earlier to later actions."
     },
     {
       "decl": "McUcbCounterexample.NoPostInitTie",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §§2–3, two-action counts and initial pairing",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §3, pairing of successive local visits",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Score inequality starts only after both initial samples. It applies to all later local times."
+      "notes": "The two indices must differ at every local count of two or more. Initialization is excluded."
     },
     {
       "decl": "McUcbCounterexample.HasScoreTie",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §4, transcendence inputs and the score equality",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §4, the rational score equation and transcendence inputs",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The two counts are independently positive and the rational good-mean factor spans the closed interval [1,2]. Equality uses the common total."
+      "notes": "Independent positive counts and a rational factor between one and two cover all possible good-action sample means after scaling. The bad return is zero."
     },
     {
       "decl": "McUcbCounterexample.HermiteLindemann",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §4, transcendence inputs and the score equality",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §4, the rational score equation and transcendence inputs",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The real exponential of a nonzero algebraic argument is assumed transcendental. This input contains no claim about learning."
+      "notes": "The real Hermite–Lindemann theorem excludes algebraicity of exp(u) for nonzero algebraic u. This proposition is an explicit input."
     },
     {
       "decl": "McUcbCounterexample.GelfondSchneider",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, proof §4, transcendence inputs and the score equality",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §4, the rational score equation and transcendence inputs",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The assumed real-power theorem uses an algebraic base above one and an irrational algebraic exponent. It contains no score condition."
+      "notes": "The real Gelfond–Schneider theorem applies to algebraic bases above one and irrational algebraic exponents. The formulation is precisely the implication used."
     },
     {
-      "decl": "McUcbCounterexample.UpdateRule",
+      "decl": "McUcbCounterexample.cyclicCoinMeasure",
       "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §1, independent preassigned transition coins",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Both every visit and chronologically first visit per state-action pair are available."
+      "notes": "Product factors separate the start sequence, two good-action sequences and independent rows of tail coins for successive episodes."
     },
     {
-      "decl": "McUcbCounterexample.EpisodeTable",
+      "decl": "McUcbCounterexample.CyclicCoinSpace",
       "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §1, independent preassigned transition coins",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Counts and real return sums suffice for the completed-sweep averages of each pair."
-    },
-    {
-      "decl": "McUcbCounterexample.EpisodeTable.init",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "All pair counts and accumulated returns start at zero."
-    },
-    {
-      "decl": "McUcbCounterexample.EpisodeTable.Ntot",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The state count adds the two admitted action counts, including first-visit filtering when selected."
-    },
-    {
-      "decl": "McUcbCounterexample.EpisodeTable.mean",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Positive counts divide the sum by the real count. Empty statistics give zero."
-    },
-    {
-      "decl": "McUcbCounterexample.traceTotalReward",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Summing the observed suffix includes the present reward, with no discount or imputed continuation."
-    },
-    {
-      "decl": "McUcbCounterexample.addSample",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Just the selected pair receives a count increment and the given suffix return."
-    },
-    {
-      "decl": "McUcbCounterexample.applyMcUpdatesAux",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Earlier state-action pairs control first-visit eligibility. The other rule admits every observed suffix."
-    },
-    {
-      "decl": "McUcbCounterexample.applyMcUpdates",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each episode starts with an empty seen list. Adding fixed suffix returns in chronological order gives the same completed statistics as a reverse sweep."
-    },
-    {
-      "decl": "McUcbCounterexample.McUcbState",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The state retains the policy as well as statistics and prior episode traces. The policy persists between visits."
-    },
-    {
-      "decl": "McUcbCounterexample.McUcbState.init",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The initial policy is arbitrary and independent of empty statistics and empty history."
-    },
-    {
-      "decl": "McUcbCounterexample.updateVisitedPolicy",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Untried actions precede all score comparisons. The supplied tie choice matters only at equal tried scores."
-    },
-    {
-      "decl": "McUcbCounterexample.uncappedBudget",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, transition table and proof §1",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "If j is the first terminating tail index, five prefix steps plus j+1 tail steps suffice. The fallback of five affects only an all-false row of probability zero."
-    },
-    {
-      "decl": "McUcbCounterexample.episodeBudget",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "An explicit cap supplies exactly that many steps of fuel. Without a cap the tail determines sufficient fuel for absorption almost surely."
-    },
-    {
-      "decl": "McUcbCounterexample.nextStoredStep",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Only a proposed repeated pair may be overridden. Only w can repeat, where either action maximizes the zero estimates. Good coins use the pre-episode count."
-    },
-    {
-      "decl": "McUcbCounterexample.generateStoredTraceAux",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Generation records actual pairs with fixed policy, stopping at absorption or exhausted fuel. The tail counter advances only on a loop."
-    },
-    {
-      "decl": "McUcbCounterexample.runStoredEpisode",
-      "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "A trace from s supplies all returns and the updated history. Only visited states receive fresh choices based on the completed table."
+      "notes": "Three sequences and an episode-by-step array index every random transition without reusing a draw."
     },
     {
       "decl": "McUcbCounterexample.storedCyclicRun",
       "discipline": "stat-ml",
-      "canonical_reference": "Dong, Wang and Ross, arXiv:2209.02864v2, Algorithms 1 and 2, with the update conventions in Failure of optimal action-value convergence for Monte Carlo UCB",
-      "restrictions": [
-        "Uncapped episodes or a cap of at least five actions."
-      ],
-      "stated_in": [
-        "theorem",
-        "scope"
-      ],
-      "fidelity": "qualified",
-      "notes": "Iteration uses a fresh start and tail row per episode and persistent good streams. The probability-one event covers all initial policies and callback choices together."
-    },
-    {
-      "decl": "McUcbCounterexample.SingleBranchCoinSpace",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, direct start at x₁",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Only the first good-action stream and per-episode tail rows are used from x₁."
+      "notes": "Iteration from the arbitrary initial map advances the branch draw and tail row by episode and keeps both good streams indexed by their sample counts."
+    },
+    {
+      "decl": "McUcbCounterexample.runStoredEpisode",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The proposal stays fixed during generation. Eligible samples update the table before visited entries are replaced, and all other entries persist."
+    },
+    {
+      "decl": "McUcbCounterexample.McUcbState",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counts, sums, stored proposals and past traces determine the run. Final tie choices on any realized path can be indexed by episode and state."
+    },
+    {
+      "decl": "McUcbCounterexample.EpisodeTable",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Counts and cumulative returns retain exactly the statistics needed for list means and UCB indices."
+    },
+    {
+      "decl": "McUcbCounterexample.updateVisitedPolicy",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, MC-UCB score and untried priority, and proof §2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A zero count takes priority over any comparison. Once both counts are positive, only equality uses the supplied tie bit."
+    },
+    {
+      "decl": "McUcbCounterexample.EpisodeTable.Ntot",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Summing both action counts gives the paper's local total, including only eligible samples."
+    },
+    {
+      "decl": "McUcbCounterexample.EpisodeTable.mean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real division gives the list average after a sample and the initial value zero before any sample."
+    },
+    {
+      "decl": "McUcbCounterexample.applyMcUpdates",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "An empty within-episode seen list resets eligibility while retaining the earlier episodes' statistics."
+    },
+    {
+      "decl": "McUcbCounterexample.applyMcUpdatesAux",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The chronological seen list enforces first occurrence by pair, or all occurrences for every visit. Complete suffix rewards include even steps whose updates are skipped."
+    },
+    {
+      "decl": "McUcbCounterexample.addSample",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "One eligible sample increments exactly its pair count and adds exactly its return."
+    },
+    {
+      "decl": "McUcbCounterexample.UpdateRule",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The two constructors select chronological first-visit and every-visit sampling. The cutoff is separate."
+    },
+    {
+      "decl": "McUcbCounterexample.traceTotalReward",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Summing recorded rewards from the current step through the end implements undiscounted return and zero continuation at a cutoff."
+    },
+    {
+      "decl": "McUcbCounterexample.episodeBudget",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A specified cap is used literally. In its absence the tail draw determines sufficient recursion depth for natural absorption almost surely."
+    },
+    {
+      "decl": "McUcbCounterexample.uncappedBudget",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Proof §1, independent preassigned transition coins",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "If j is the first true tail index, five pre-tail actions plus j+1 suffice. The fallback on a never-true row affects a null set even over all episodes."
+    },
+    {
+      "decl": "McUcbCounterexample.generateStoredTraceAux",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Recursion stops at exit or budget exhaustion, records actual actions chronologically and passes the visited pairs to the next step."
+    },
+    {
+      "decl": "McUcbCounterexample.nextStoredStep",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, cyclic transition and reward table, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The stored proposal can change only on a repeated pair. Only w repeats and both of its estimates are zero. Branch, good and tail bits implement the table's random rows."
+    },
+    {
+      "decl": "McUcbCounterexample.McUcbState.init",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The initial proposal is arbitrary at every state. No previous episodes or statistics are supplied."
+    },
+    {
+      "decl": "McUcbCounterexample.EpisodeTable.init",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Definitions and update conventions, post-episode MC-UCB updates, and proof §1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Both statistics start at zero for each state and each action."
     },
     {
       "decl": "McUcbCounterexample.singleBranchCoinMeasure",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, direct start at x₁",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, direct start at x₁, and proof §4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The product preserves independent fair draws for good actions and all tail visits."
+      "notes": "The independent product keeps the good stream and fresh tail rows. No conditioning on an infinite sequence of branch choices is involved."
     },
     {
-      "decl": "McUcbCounterexample.isBranch1State",
+      "decl": "McUcbCounterexample.SingleBranchCoinSpace",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, direct start at x₁",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, direct start at x₁, and proof §4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Exactly x₁, z₁, y₁, h₁ and w are reachable. All other constructors are excluded."
-    },
-    {
-      "decl": "McUcbCounterexample.runStoredSingleBranchEpisode",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, direct start at x₁",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Generation starts at x₁. Unused branch inputs cannot influence the reachable transitions or post-sweep update."
+      "notes": "Starting at x₁ removes the start and second-branch draws, leaving one sequence and one tail array."
     },
     {
       "decl": "McUcbCounterexample.storedSingleBranchRun",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, direct start at x₁",
-      "restrictions": [
-        "Uncapped episodes or a cap of at least four actions."
-      ],
-      "stated_in": [
-        "theorem",
-        "scope"
-      ],
-      "fidelity": "qualified",
-      "notes": "Iteration uses fresh tail rows, retains the good stream and leaves omitted pair counts at zero. C10 assumes algebraic b throughout."
-    },
-    {
-      "decl": "McUcbCounterexample.preWRank",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, direct start at x₁, and proof §4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The rank descends from five at s to zero at w. C9a verifies strict decrease on every positive nonterminal edge of the modified kernel."
+      "notes": "Each episode uses its own tail row and the shared good stream. Unreachable entries in the ambient table stay at zero."
     },
     {
-      "decl": "McUcbCounterexample.certainExitTrans",
+      "decl": "McUcbCounterexample.runStoredSingleBranchEpisode",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, direct start at x₁, and proof §4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The w row now puts unit mass on termination. Every other transition is unchanged."
+      "notes": "Generation starts at x₁ and uses the original eligibility and retention rules. Placeholder bits for unreachable states are never consulted."
     },
     {
-      "decl": "McUcbCounterexample.certainExitExpected",
+      "decl": "McUcbCounterexample.isBranch1State",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, direct start at x₁, and proof §4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The ten-term sum uses the revised transition probabilities and zero terminal continuation."
-    },
-    {
-      "decl": "McUcbCounterexample.certainExitPolicyValFin",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The finite return recursion keeps rewards and policy histories while substituting the exit kernel."
-    },
-    {
-      "decl": "McUcbCounterexample.certainExitPolicyLenFin",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each step contributes one and the continuation at w vanishes. The initial rank plus one bounds every horizon."
-    },
-    {
-      "decl": "McUcbCounterexample.certainExitPolicyVal",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The supremum uses the same finite returns as in the cyclic model because the deleted tail pays zero."
-    },
-    {
-      "decl": "McUcbCounterexample.certainExitPolicyLen",
-      "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Truncated lengths are bounded by six, so their supremum represents the actual expected duration."
+      "notes": "The reachable states are exactly x₁, z₁, y₁, h₁ and w. Neither s nor any second-branch state belongs."
     },
     {
       "decl": "McUcbCounterexample.certainExitPolicySurviveProb",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Nonterminal mass is propagated under the exit kernel and vanishes after at most six steps."
+      "notes": "The strict tail starts at one and follows only nonterminal successors of the modified kernel. It vanishes by six actions."
     },
     {
-      "decl": "McUcbCounterexample.CertainExitCoinSpace",
+      "decl": "McUcbCounterexample.certainExitExpected",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Only the branch and two good-action sequences remain because the final transition is deterministic."
+      "notes": "The changed transition weights multiply each nonterminal continuation once. The certain exit contributes zero."
+    },
+    {
+      "decl": "McUcbCounterexample.certainExitTrans",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only the w row changes. Both actions send unit mass to termination."
+    },
+    {
+      "decl": "McUcbCounterexample.certainExitPolicyLen",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The supremum of truncated expected lengths is finite by the six-action horizon."
+    },
+    {
+      "decl": "McUcbCounterexample.certainExitPolicyLenFin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each step contributes one plus the policy-weighted remaining duration. At w the continuation vanishes."
+    },
+    {
+      "decl": "McUcbCounterexample.certainExitPolicyVal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Nonnegative finite-horizon values have the same bounds as in the cyclic model. Their supremum gives the preserved expected return."
+    },
+    {
+      "decl": "McUcbCounterexample.certainExitPolicyValFin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Rewards and policy histories are unchanged. Replacing the zero-reward tail by exit preserves every finite-horizon value."
+    },
+    {
+      "decl": "McUcbCounterexample.preWRank",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The ranks from five at s to zero at w decrease on every positive nonterminal edge of the modified kernel."
     },
     {
       "decl": "McUcbCounterexample.certainExitCoinMeasure",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The three independent fair streams retain the original pre-tail laws."
+      "notes": "Three independent fair sequences give the remaining stochastic transitions. Absorption at w is deterministic."
+    },
+    {
+      "decl": "McUcbCounterexample.CertainExitCoinSpace",
+      "discipline": "stat-ml",
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only the start draw and the two good-action streams are needed when w exits surely."
     },
     {
       "decl": "McUcbCounterexample.storedCertainExitRun",
       "discipline": "stat-ml",
-      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem and proof §4, certain termination at w",
-      "restrictions": [
-        "Uncapped episodes or a cap of at least six actions."
-      ],
-      "stated_in": [
-        "theorem",
-        "scope"
-      ],
-      "fidelity": "qualified",
-      "notes": "Feeding constant true tail draws makes the first action at w terminal, preserving every earlier update and transition."
+      "canonical_reference": "Failure of optimal action-value convergence for Monte Carlo UCB, Theorem, certain termination at w, and proof §§1 and 4",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fixing every tail bit to true implements certain exit while preserving all other generation and update choices."
     }
   ],
   "verdict": "PASS",

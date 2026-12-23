@@ -18,10 +18,6 @@ open MeasureTheory ProbabilityTheory Filter Topology
 
 namespace McUcbCounterexample
 
-/-- Fair Bernoulli(`1/2`) probability measure on `Bool`. -/
-noncomputable def fairCoin : Measure Bool :=
-  (1 / 2 : ENNReal) • Measure.dirac true + (1 / 2 : ENNReal) • Measure.dirac false
-
 instance instIsProbabilityMeasureFairCoin : IsProbabilityMeasure fairCoin where
   measure_univ := by
     simp only [fairCoin, Measure.add_apply, Measure.smul_apply, smul_eq_mul,

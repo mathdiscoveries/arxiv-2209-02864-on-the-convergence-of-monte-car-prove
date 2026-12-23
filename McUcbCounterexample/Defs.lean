@@ -10,6 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.MeasureTheory.Measure.Dirac
 
 set_option autoImplicit false
 
@@ -153,6 +154,32 @@ noncomputable def cyclicMaxExpLen : CyclicState → ℝ
   | .x1 => 11 / 2
   | .x2 => 11 / 2
   | .s => 13 / 2
+
+/- `cyclicTrans` and `fairCoin` belong in this file, in this order: Lean names the hidden
+`Nat.AtLeastTwo` proof of the numeral `2` after its first use in a file, so keeping them beside
+`branchScale` makes their terms the same as in `Challenge.lean`. -/
+
+/-- Explicit next-state transition kernel `P(s, a, s')` for the 10-state cyclic MDP,
+where `none` represents the terminal state `∂` and `some s'` a nonterminal state. -/
+noncomputable def cyclicTrans (st : CyclicState) (a : Bool) (next : Option CyclicState) : ℝ :=
+  match st with
+  | .s => if next = some .x1 ∨ next = some .x2 then 1 / 2 else 0
+  | .x1 => if next = some (if a then .z1 else .y1) then 1 else 0
+  | .x2 => if next = some (if a then .z2 else .y2) then 1 else 0
+  | .z1 => if next = some .y1 then 1 else 0
+  | .z2 => if next = some .y2 then 1 else 0
+  | .y1 => if a then (if next = some .w then 1 else 0)
+           else (if next = some .h1 ∨ next = some .w then 1 / 2 else 0)
+  | .y2 => if a then (if next = some .w then 1 else 0)
+           else (if next = some .h2 ∨ next = some .w then 1 / 2 else 0)
+  | .h1 => if next = some .w then 1 else 0
+  | .h2 => if next = some .w then 1 else 0
+  | .w => if next = some .w ∨ next = none then 1 / 2 else 0
+
+/-- Fair Bernoulli(`1/2`) probability measure on `Bool`. -/
+noncomputable def fairCoin : MeasureTheory.Measure Bool :=
+  (1 / 2 : ENNReal) • MeasureTheory.Measure.dirac true +
+    (1 / 2 : ENNReal) • MeasureTheory.Measure.dirac false
 
 /-- Expected return `V^π(st)` of a stationary deterministic policy `π : CyclicState → Bool`
 in the 10-state cyclic MDP. -/

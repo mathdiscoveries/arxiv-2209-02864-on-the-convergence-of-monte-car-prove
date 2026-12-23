@@ -39,23 +39,6 @@ theorem cyclic_mdp_bellman_and_properness :
     cases a <;> simp [cyclicQStar, cyclicVStar, branchScale_false] <;> constructor <;> linarith
   · intro st; cases st <;> simp [cyclicMaxExpLen] <;> norm_num
 
-/-- Explicit next-state transition kernel `P(s, a, s')` for the 10-state cyclic MDP,
-where `none` represents the terminal state `∂` and `some s'` a nonterminal state. -/
-noncomputable def cyclicTrans (st : CyclicState) (a : Bool) (next : Option CyclicState) : ℝ :=
-  match st with
-  | .s => if next = some .x1 ∨ next = some .x2 then 1 / 2 else 0
-  | .x1 => if next = some (if a then .z1 else .y1) then 1 else 0
-  | .x2 => if next = some (if a then .z2 else .y2) then 1 else 0
-  | .z1 => if next = some .y1 then 1 else 0
-  | .z2 => if next = some .y2 then 1 else 0
-  | .y1 => if a then (if next = some .w then 1 else 0)
-           else (if next = some .h1 ∨ next = some .w then 1 / 2 else 0)
-  | .y2 => if a then (if next = some .w then 1 else 0)
-           else (if next = some .h2 ∨ next = some .w then 1 / 2 else 0)
-  | .h1 => if next = some .w then 1 else 0
-  | .h2 => if next = some .w then 1 else 0
-  | .w => if next = some .w ∨ next = none then 1 / 2 else 0
-
 lemma cyclicTrans_nonneg (st : CyclicState) (a : Bool) (next : Option CyclicState) :
     0 ≤ cyclicTrans st a next := by
   cases st <;> cases a <;> cases next with

@@ -14,9 +14,16 @@
   "keywords": [
     "Lean 4",
     "formalized mathematics",
-    "Monte Carlo control",
+    "theorem proving",
     "reinforcement learning",
-    "probability"
+    "Monte Carlo UCB",
+    "Markov decision processes",
+    "cs.LG",
+    "stat.ML",
+    "math.PR",
+    "MSC 2020: 90C40",
+    "MSC 2020: 68T05",
+    "MSC 2020: 60J10"
   ],
   "related_identifiers": [
     {
@@ -28,7 +35,32 @@
       "identifier": "https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "arXiv:2209.02864",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1310.7289",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2002.03585",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2410.02994",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2606.15247",
+      "relation": "references",
+      "scheme": "arxiv"
     }
   ],
-  "notes": "AI systems performed the discovery, proof drafting, Lean formalization and automated checks under human direction. No human mathematician has yet refereed the proof."
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
 }
