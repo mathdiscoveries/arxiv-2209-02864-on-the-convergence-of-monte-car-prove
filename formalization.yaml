@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25532504"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint with the written proofs. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove."
+    note: "Companion preprint (version 3, DOI 10.5281/zenodo.25532505; Zenodo concept DOI 10.5281/zenodo.25532504 resolves to the latest version) containing the written proofs formalized by this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove."
   - title: "On the Convergence of Monte Carlo UCB for Random-Length Episodic MDPs"
     authors:
       - "Zixuan Dong"
@@ -100,7 +100,7 @@ automation:
       models: []
       framework: "AI systems with Lean 4 and Mathlib"
       tool_setup: "Lean 4.35.0 with Mathlib. The kernel checks the proofs, and each compared constant is compared between Challenge.lean and the library."
-      prompting_notes: The specification, proof construction, comparison and automated statement-fidelity review were separate tasks. The human role was to direct the workflow.
+      prompting_notes: Within the automated production workflow, specification drafting, proof construction, comparator checking, and an automated statement-fidelity check were run as separate internal stages rather than as an independent external review. The human role was to direct the workflow.
   spend_usd: "not tracked"
   notes: "Model identities are omitted in anonymized review copies. The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The Lean 4 kernel checked the implementation library and Verify.lean reported the axioms. Challenge.lean contains specification placeholders for the Comparator."
 
@@ -110,7 +110,7 @@ fidelity:
 review:
   status: unchecked
   reviewers: []
-  notes: "No human mathematician has yet refereed the proof."
+  notes: "Recorded as unchecked because no human mathematician or independent external reviewer has yet reviewed the Lean statements or companion preprint; the automated statement-fidelity check noted under automation was an internal production-workflow stage and is not counted as an independent review."
 
 alignment:
   namespace: "McUcbCounterexample"

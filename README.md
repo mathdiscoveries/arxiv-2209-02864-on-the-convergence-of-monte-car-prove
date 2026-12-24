@@ -79,9 +79,9 @@ The stored policy keeps its choices at unvisited states. Each visited state upda
 - Suei-Wen Chen, Keith Ross and Pierre Youssef, *Finite-Sample Analysis of the Monte Carlo Exploring Starts Algorithm for Reinforcement Learning*, [arXiv:2410.02994v1](https://arxiv.org/abs/2410.02994).
 - Octave Oliviers and Glenn Vinnicombe, *Exploring Starts Are Not Enough: Counterexamples and a Fix for Monte Carlo Exploring Starts*, [arXiv:2606.15247v1](https://arxiv.org/abs/2606.15247).
 
-The written proofs are in the companion preprint, Tyler B. Hughes, *A permanent action-value error in
+The written proofs formalized by this package are in the companion preprint, Tyler B. Hughes, *A permanent action-value error in
 Monte Carlo UCB for every positive exploration multiplier*, version 3,
-[doi:10.5281/zenodo.25532505](https://doi.org/10.5281/zenodo.25532505).
+[doi:10.5281/zenodo.25532505](https://doi.org/10.5281/zenodo.25532505) (Zenodo concept DOI for all versions: [doi:10.5281/zenodo.25532504](https://doi.org/10.5281/zenodo.25532504)).
 
 ## Verification
 
