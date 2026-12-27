@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "detail": "All integer recovery inequalities passed",
+      "name": "margin",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "rounds",
+      "note": "input_param: Unit two-step horizon",
+      "raw": "8192"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "prefixes": {
+      "auxiliary": false,
+      "key": "prefixes",
+      "note": "Prefixes up to w",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "rounds": {
+      "auxiliary": false,
+      "key": "rounds",
+      "note": "input_param: Unit two-step horizon",
+      "ratio": null,
+      "raw": "8192",
+      "tex": "8192",
+      "word": "eight thousand one hundred ninety-two"
+    },
+    "traces": {
+      "auxiliary": false,
+      "key": "traces",
+      "note": "Two scales and four starts",
+      "ratio": null,
+      "raw": "8192",
+      "tex": "8192",
+      "word": "eight thousand one hundred ninety-two"
+    },
+    "zeros": {
+      "auxiliary": false,
+      "key": "zeros",
+      "note": "Zero returns for each start",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    }
+  }
+}
