@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "A permanent action-value error in Monte Carlo UCB for every positive exploration multiplier"
+title: "Monte Carlo UCB can learn the wrong action value"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

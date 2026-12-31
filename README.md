@@ -1,4 +1,4 @@
-# A permanent action-value error in Monte Carlo UCB for every positive exploration multiplier (Lean 4)
+# Monte Carlo UCB can learn the wrong action value (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -79,8 +79,8 @@ The stored policy keeps its choices at unvisited states. Each visited state upda
 - Suei-Wen Chen, Keith Ross and Pierre Youssef, *Finite-Sample Analysis of the Monte Carlo Exploring Starts Algorithm for Reinforcement Learning*, [arXiv:2410.02994v1](https://arxiv.org/abs/2410.02994).
 - Octave Oliviers and Glenn Vinnicombe, *Exploring Starts Are Not Enough: Counterexamples and a Fix for Monte Carlo Exploring Starts*, [arXiv:2606.15247v1](https://arxiv.org/abs/2606.15247).
 
-The written proofs formalized by this package are in the companion preprint, Tyler B. Hughes, *A permanent action-value error in
-Monte Carlo UCB for every positive exploration multiplier*, version 3,
+The written proofs formalized by this package are in the companion preprint, Tyler B. Hughes, *Monte Carlo UCB can learn the wrong
+action value*, version 3,
 [doi:10.5281/zenodo.25532505](https://doi.org/10.5281/zenodo.25532505) (Zenodo concept DOI for all versions: [doi:10.5281/zenodo.25532504](https://doi.org/10.5281/zenodo.25532504)).
 
 ## Verification
@@ -95,4 +95,4 @@ lake env lean McUcbCounterexample/Verify.lean
 Companion archive page:
 https://mathdiscoveries.org/results/arxiv-2209-02864-on-the-convergence-of-monte-car-prove
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.
